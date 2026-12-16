@@ -2104,10 +2104,9 @@ function masteryTopicData(n){
  return {n,title:pack.title,definition:pack.definition,subs:pack.subtopics};
 }
 function masteryLearningLead(n){
- const t=masteryTopicData(n); const count=t.subs.length;
- if(activeAcademicLanguage==='ps') return count?`په دې موضوع کې ${count} بنسټیز فرعي موضوعات د مفهوم، عملي کارونې او ارزونې په پرله‌پسې بهیر کې درک کړئ.`:'د دې موضوع بنسټیز مفهوم د تعریف، بېلګو او عملي کارونې له لارې درک کړئ.';
- if(activeAcademicLanguage==='en') return count?`Understand the ${count} core subtopics through a sequence of concept, application, and checking.`:'Understand the core concept through its definition, example, and application.';
- return count?`اس موضوع کے ${count} بنیادی ذیلی موضوعات کو تصور، عملی استعمال اور جانچ کے تسلسل کے ذریعے سمجھیں۔`:'اس موضوع کے بنیادی تصور کو تعریف، مثال اور عملی استعمال کے ذریعے سمجھیں۔';
+ if(activeAcademicLanguage==='ps') return 'د څپرکي له پنځو اساسي تدریسي پړاوونو څخه زده کړه وکړئ: تعریف، تشریح، بېلګې، کارونې او ارزونه.';
+ if(activeAcademicLanguage==='en') return 'Understand the chapter through five core teaching depths: Definition, Explanation, Examples, Uses, and Evaluation.';
+ return 'اس باب کو پانچ بنیادی تدریسی مراحل کے ذریعے سمجھیں: تعریف، وضاحت، مثالیں، استعمالات اور جانچ۔';
 }
 function masteryEnglishHeading(v){ return String(v??'').trim(); }
 function masteryText(v){
