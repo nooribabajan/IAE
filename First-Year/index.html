@@ -1,12 +1,35 @@
+
 <!DOCTYPE html>
-<html lang="ur" dir="rtl" data-page="first-year-pre-medical">
+<html lang="ur" dir="rtl" data-page="first-year">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>First Year Pre-Medical | Imperial Academy of Education</title>
+<meta name="color-scheme" content="light dark">
+<title>First Year | Imperial Academy of Education</title>
 
 <style>
-*{box-sizing:border-box}
+:root{
+  --green:#173e34;
+  --green2:#285b4b;
+  --cream:#f3f0e7;
+  --paper:#fffdf8;
+  --ink:#202522;
+  --muted:#64748b;
+  --line:#d7dedb;
+  --gold:#c9a95b;
+  --theme-bg:#f3f0e7;
+  --theme-surface:#fffdf8;
+  --theme-paper:#fffdf8;
+  --theme-text:#202522;
+  --theme-muted:#64748b;
+  --theme-border:#d7dedb;
+  --theme-accent:#173e34;
+  --iae-logo-image:url("https://raw.githubusercontent.com/nooribabajan/imperial-academy/6d105e3eafa314c47af7bf0655fb7a4cd0fe44a7/IAE-logo-final.png");
+}
+
+*{
+  box-sizing:border-box;
+}
 
 html{
   scroll-behavior:smooth;
@@ -19,8 +42,8 @@ body{
   width:100%;
   height:100%;
   overflow:hidden;
-  background:#f3f0e8;
-  color:#24332f;
+  background:var(--theme-bg);
+  color:var(--theme-text);
   font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;
   line-height:2.15;
   overflow-wrap:anywhere;
@@ -28,55 +51,83 @@ body{
   text-size-adjust:100%;
 }
 
-.site-header{
+/* =====================================
+   APPROVED IAE GLOBAL HEADER
+===================================== */
+
+.academy-global-header{
   position:fixed;
   top:0;
   left:0;
   right:0;
   z-index:1000;
-  background:linear-gradient(135deg,#123c34,#285c4d);
+  background:var(--green);
   color:#fff;
-  border-bottom:5px solid #c79d32;
+  border-bottom:4px solid var(--gold);
 }
 
-.main-heading-strip{
-  position:relative;
-  min-height:145px;
-  padding:28px 150px 29px 20px;
+.academy-global-header-inner{
+  min-height:76px;
+  max-width:1240px;
+  margin:auto;
+  padding:10px 18px;
   display:flex;
-  flex-direction:column;
-  justify-content:center;
   align-items:center;
-}
-
-.main-heading-title{
-  color:#f4d77b;
-  font-family:Arial,sans-serif;
-  font-weight:700;
-  font-size:clamp(1.65rem,4.8vw,3rem);
-  line-height:1.3;
-  text-align:center;
+  justify-content:space-between;
+  gap:18px;
   direction:ltr;
 }
 
-.main-heading-subtitle{
-  margin-top:8px;
-  font-size:clamp(.9rem,2vw,1.15rem);
-  text-align:center;
+.academy-global-brand{
+  text-align:left;
+  order:1;
+  min-width:0;
+  flex:0 1 auto;
 }
 
-.main-heading-logo{
-  position:absolute;
-  right:25px;
-  top:20px;
-  width:105px;
-  max-width:18%;
-  height:auto;
+.academy-global-brand h1{
+  margin:0;
+  font-family:Arial,sans-serif;
+  font-size:22px;
+  line-height:1.3;
+  font-weight:700;
+  color:#fff;
+  white-space:nowrap;
 }
+
+.academy-global-subtitle{
+  font-family:Arial,sans-serif;
+  font-size:12px;
+  opacity:.85;
+  margin-top:3px;
+  line-height:1.4;
+  color:#fff;
+}
+
+.academy-global-logo{
+  order:2;
+  flex:0 0 auto;
+  margin-inline:auto;
+}
+
+.academy-global-logo::before{
+  content:"";
+  display:block;
+  width:58px;
+  height:58px;
+  background-image:var(--iae-logo-image);
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+}
+
+/* =====================================
+   PAGE SHELL
+===================================== */
 
 .page-container{
   position:fixed;
-  top:145px;
+  top:76px;
   left:3px;
   right:3px;
   bottom:3px;
@@ -123,10 +174,11 @@ body{
   max-width:100%;
   min-width:0;
   direction:rtl;
-  background:#fffdf8;
+  background:var(--theme-paper);
+  color:var(--theme-text);
   border-radius:22px;
   padding:40px;
-  border:1px solid rgba(199,157,50,.35);
+  border:1px solid var(--theme-border);
   box-shadow:0 8px 25px rgba(0,0,0,.08);
   overflow-wrap:anywhere;
   word-break:normal;
@@ -144,10 +196,11 @@ body{
   margin:0 0 22px;
   font-size:clamp(.96rem,1.6vw,1.1rem);
   overflow-wrap:break-word;
+  color:var(--theme-text);
 }
 
 .section-title{
-  color:#173f35;
+  color:var(--theme-accent);
   margin:42px 0 15px;
   font-size:clamp(1.4rem,3vw,2rem);
   line-height:1.6;
@@ -163,7 +216,13 @@ body{
   overflow-wrap:break-word;
 }
 
-.center{text-align:center}
+.center{
+  text-align:center;
+}
+
+/* =====================================
+   EIGHT SUBJECT CARDS
+===================================== */
 
 .subject-grid{
   display:grid;
@@ -174,33 +233,45 @@ body{
 
 .subject-card{
   min-width:0;
-  height:42px;
-  min-height:42px;
+  min-height:48px;
   display:flex;
   align-items:center;
   justify-content:center;
-  background:#fffaf0;
-  border:1px solid #e7dcc0;
+  background:var(--theme-surface);
+  border:1px solid var(--theme-border);
   border-radius:10px;
-  padding:6px 8px;
+  padding:7px 8px;
+  text-decoration:none;
+  color:var(--theme-text);
+  transition:background .18s,border-color .18s,transform .18s;
+}
+
+.subject-card:hover{
+  background:#f5f0e4;
+  border-color:#c79d32;
+  transform:translateY(-1px);
 }
 
 .subject-card h4{
   margin:0;
-  color:#173f35;
+  color:var(--theme-accent);
+  font-family:Arial,sans-serif;
   font-size:.95rem;
-  line-height:1.2;
+  line-height:1.4;
   text-align:center;
   font-weight:bold;
-  white-space:nowrap;
 }
+
+/* =====================================
+   SUBJECT NAVIGATION
+===================================== */
 
 .class-navigation{
   position:fixed;
   left:20px;
-  top:145px;
+  top:76px;
   bottom:12px;
-  max-height:calc(100dvh - 190px);
+  max-height:calc(100dvh - 110px);
   overflow-y:auto;
   overflow-x:hidden;
   overscroll-behavior:contain;
@@ -244,8 +315,8 @@ body{
   justify-content:center;
   text-decoration:none;
   text-align:center;
-  background:#fff;
-  color:#173f35;
+  background:var(--theme-surface);
+  color:var(--theme-text);
   padding:4px 6px;
   margin:0;
   border:0;
@@ -276,10 +347,14 @@ body{
   color:#f4d77b;
 }
 
+/* =====================================
+   NAVIGATION REVEAL HANDLE
+===================================== */
+
 .nav-handle{
   position:fixed;
   left:0;
-  top:144px;
+  top:75px;
   width:34px;
   min-height:108px;
   z-index:960;
@@ -312,6 +387,10 @@ body{
   letter-spacing:.4px;
 }
 
+/* =====================================
+   FOOTER
+===================================== */
+
 .site-footer{
   position:relative;
   left:-250px;
@@ -335,7 +414,7 @@ body{
   border:1px solid rgba(244,215,123,.35);
   border-radius:7px;
   background:rgba(255,255,255,.06);
-  color:rgba(255,255,255,.72);
+  color:rgba(255,255,255,.85);
   font:400 .78rem/1.6 Arial,sans-serif;
   cursor:pointer;
   transition:background .2s,color .2s,border-color .2s;
@@ -353,6 +432,10 @@ body{
   left:0;
   width:calc(100% + 15px);
 }
+
+/* =====================================
+   CONTENT SAFETY
+===================================== */
 
 .level1-content p,
 .level1-content li,
@@ -383,26 +466,185 @@ img{
   box-sizing:border-box;
 }
 
-@media(max-width:700px){
+/* =====================================
+   APPROVED IAE DARK MODE PALETTE
+===================================== */
 
-  .main-heading-strip{
-    min-height:120px;
-    padding:22px 82px 27px 12px;
+:root[data-theme="dark"]{
+  color-scheme:dark;
+
+  --cream:#111A15;
+  --paper:#293A2E;
+  --ink:#F0F6F1;
+  --muted:#CEDBD1;
+  --line:#536B59;
+
+  --green:#E7F0E9;
+  --green2:#B9D8C1;
+
+  --theme-bg:#111A15;
+  --theme-surface:#26372D;
+  --theme-paper:#293A2E;
+  --theme-text:#F1F5F2;
+  --theme-muted:#CEDBD1;
+  --theme-border:#536B59;
+  --theme-accent:#F2D58A;
+}
+
+:root[data-theme="dark"] html,
+:root[data-theme="dark"] body{
+  background:var(--theme-bg)!important;
+  color:var(--theme-text)!important;
+}
+
+:root[data-theme="dark"] .page-container{
+  background:var(--theme-bg)!important;
+}
+
+:root[data-theme="dark"] .level1-content{
+  background:var(--theme-paper)!important;
+  color:var(--theme-text)!important;
+  border-color:var(--theme-border)!important;
+  box-shadow:0 8px 25px rgba(0,0,0,.3);
+}
+
+:root[data-theme="dark"] .introduction p{
+  color:var(--theme-text)!important;
+}
+
+:root[data-theme="dark"] .section-title{
+  color:var(--theme-accent)!important;
+}
+
+:root[data-theme="dark"] .highlight-box{
+  background:#26372D!important;
+  color:#F1F5F2!important;
+  border-color:#C9A95B!important;
+}
+
+:root[data-theme="dark"] .subject-card{
+  background:#26372D!important;
+  color:#F1F5F2!important;
+  border-color:#536B59!important;
+}
+
+:root[data-theme="dark"] .subject-card h4{
+  color:#F2D58A!important;
+}
+
+:root[data-theme="dark"] .subject-card:hover{
+  background:#304438!important;
+  border-color:#A5D17E!important;
+}
+
+:root[data-theme="dark"] .academy-global-header{
+  background:#1C3828!important;
+  border-bottom-color:#A5D17E!important;
+}
+
+:root[data-theme="dark"] .academy-global-header-inner{
+  color:#E4EEE7!important;
+}
+
+:root[data-theme="dark"] .class-heading{
+  background:#1C3828!important;
+  color:#F2D58A!important;
+}
+
+:root[data-theme="dark"] .class-tab{
+  background:#26372D!important;
+  color:#F1F5F2!important;
+  border-right-color:#536B59!important;
+}
+
+:root[data-theme="dark"] .class-tab:hover{
+  background:#304438!important;
+  color:#fff!important;
+}
+
+:root[data-theme="dark"] .class-tab.active{
+  background:#24543A!important;
+  border-right-color:#A5D17E!important;
+  color:#fff!important;
+}
+
+:root[data-theme="dark"] .class-tab.active .class-name{
+  color:#F2D58A!important;
+}
+
+:root[data-theme="dark"] .nav-handle{
+  background:#1C3828!important;
+  color:#F2D58A!important;
+  border-color:#A5D17E!important;
+}
+
+:root[data-theme="dark"] .site-footer{
+  background:#17231C!important;
+  color:#F1F5F2!important;
+  border-top-color:#A5D17E!important;
+}
+
+:root[data-theme="dark"] .site-footer strong{
+  color:#F2D58A!important;
+}
+
+:root[data-theme="dark"] .previous-page-tab{
+  background:#292B30!important;
+  color:#FFFFFF!important;
+  border:1.5px solid #D94A55!important;
+}
+
+:root[data-theme="dark"] .previous-page-tab:hover,
+:root[data-theme="dark"] .previous-page-tab:focus-visible{
+  background:#3A292D!important;
+  color:#FFFFFF!important;
+  border-color:#FF6B75!important;
+}
+
+:root[data-theme="dark"] .screen-frame{
+  border-color:#A5D17E!important;
+}
+
+:root[data-theme="dark"] .level1-layout,
+:root[data-theme="dark"] .class-navigation{
+  scrollbar-color:#536B59 #26372D;
+}
+
+/* =====================================
+   RESPONSIVE LAYOUT
+===================================== */
+
+@media(max-width:760px){
+
+  .academy-global-header-inner{
+    min-height:68px;
+    padding:7px 12px;
+    gap:18px;
   }
 
-  .main-heading-logo{
-    right:10px;
-    top:18px;
-    width:62px;
-    max-width:none;
+  .academy-global-brand{
+    width:190px;
+    transform:scaleX(.68);
+    transform-origin:left center;
   }
 
-  .main-heading-title{
-    font-size:clamp(1.25rem,6vw,1.8rem);
+  .academy-global-brand h1{
+    font-size:16px;
+    white-space:nowrap;
   }
 
-  .main-heading-subtitle{
-    font-size:.72rem;
+  .academy-global-subtitle{
+    font-size:10px;
+    white-space:nowrap;
+  }
+
+  .academy-global-logo{
+    transform:translateX(-30px);
+  }
+
+  .academy-global-logo::before{
+    width:48px;
+    height:48px;
   }
 
   .level1-layout{
@@ -416,14 +658,14 @@ img{
 
   .class-navigation{
     left:6px;
-    top:137px;
+    top:75px;
     bottom:8px;
     width:105px;
-    max-height:calc(100dvh - 155px);
+    max-height:calc(100dvh - 90px);
   }
 
   .nav-handle{
-    top:119px;
+    top:67px;
     width:30px;
     min-height:92px;
   }
@@ -460,6 +702,7 @@ img{
   }
 
   .subject-card{
+    min-height:44px;
     padding:6px 4px;
   }
 
@@ -478,25 +721,63 @@ img{
   }
 }
 </style>
+
+<!-- IAE SYSTEM THEME INITIALIZATION -->
+<script id="iae-theme-init">
+(function(){
+
+  'use strict';
+
+  const media = window.matchMedia
+    ? window.matchMedia('(prefers-color-scheme: dark)')
+    : null;
+
+  function applySystemTheme(){
+
+    const theme = media && media.matches
+      ? 'dark'
+      : 'light';
+
+    document.documentElement.setAttribute(
+      'data-theme',
+      theme
+    );
+
+    document.documentElement.dataset.themeSource = 'system';
+  }
+
+  applySystemTheme();
+
+  if(media){
+
+    if(typeof media.addEventListener === 'function'){
+
+      media.addEventListener(
+        'change',
+        applySystemTheme
+      );
+
+    }else if(typeof media.addListener === 'function'){
+
+      media.addListener(applySystemTheme);
+
+    }
+  }
+
+})();
+</script>
+
 </head>
 
 <body>
 
-<header class="site-header">
-  <div class="main-heading-strip">
-    <div class="main-heading-title">
-      Imperial Academy of Education
+<header class="academy-global-header">
+  <div class="academy-global-header-inner">
+    <div class="academy-global-brand">
+      <h1>Imperial Academy of Education</h1>
+      <div class="academy-global-subtitle">Interactive Academy Learning System</div>
     </div>
-
-    <img
-      class="main-heading-logo"
-      src="https://raw.githubusercontent.com/nooribabajan/imperial-academy/6d105e3eafa314c47af7bf0655fb7a4cd0fe44a7/IAE-logo-final.png"
-      alt="Imperial Academy of Education"
-    >
-
-    <div class="main-heading-subtitle">
-      علم، فہم، کردار اور مستقبل
-    </div>
+    <div class="academy-global-logo" role="img" aria-label="Imperial Academy logo"></div>
   </div>
 </header>
 
@@ -515,46 +796,54 @@ img{
           </h3>
 
           <p>
-            پیارے طالب علمو! فرسٹ ایئر آپ کے اعلیٰ ثانوی تعلیمی سفر کا ایک اہم مرحلہ ہے۔ اس سال آپ حیاتیات، کیمیا اور طبیعیات کے بنیادی تصورات سے واقف ہوں گے، سائنسی اصولوں کو سمجھیں گے اور انہیں عملی مثالوں اور روزمرہ زندگی کے مسائل پر لاگو کرنا سیکھیں گے۔
+            پیارے طالب علمو! فرسٹ ایئر آپ کے اعلیٰ ثانوی تعلیمی سفر کا ایک اہم مرحلہ ہے۔ گیارہویں جماعت میں آپ کو علم کے مختلف شعبوں کا مطالعہ کرنے، نئے تصورات سمجھنے اور اپنی علمی صلاحیتوں کو بہتر بنانے کا موقع ملے گا۔
           </p>
 
           <p>
-            یہ صفحہ گیارہویں جماعت کے نصاب، تصورات کی وضاحت، مشقوں، عملی کام اور بورڈ امتحانات کی تیاری میں آپ کی رہنمائی کے لیے تیار کیا گیا ہے۔ ہر موضوع کو سمجھ کر پڑھیں، سوالات حل کریں، اپنی غلطیوں کا جائزہ لیں اور مسلسل مشق کے ذریعے اپنی علمی بنیاد مضبوط بنائیں۔
+            Imperial Academy of Education میں ہمارا مقصد تعلیم کو آسان، جامع اور بامقصد بنانا ہے۔ ہم چاہتے ہیں کہ آپ ہر مضمون کو محض یاد کرنے کے بجائے سمجھیں، سوالات اٹھائیں، اپنی معلومات کو عملی زندگی سے جوڑیں اور خود اعتمادی کے ساتھ آگے بڑھیں۔
           </p>
 
           <h3 class="section-title">
-            🔬 آپ کے مضامین — علم کی نئی دنیا
+            📚 آپ کے مضامین — علم کی نئی دنیا
           </h3>
 
           <p>
-            اپنے مطلوبہ مضمون کا انتخاب کریں۔ ہر مضمون میں کورس آؤٹ لائن، بنیادی تصورات، تفصیلی اسباق، مثالیں، مشقیں اور امتحانی تیاری کا مواد مرحلہ وار فراہم کیا جائے گا۔ ہمارا مقصد محض معلومات یاد کروانا نہیں بلکہ حقیقی فہم اور سائنسی سوچ پیدا کرنا ہے۔
+            فرسٹ ایئر کے آٹھ مضامین میں سے اپنا مطلوبہ مضمون منتخب کریں۔ ہر مضمون میں متعلقہ نصاب، موضوعات، بنیادی تصورات، وضاحتیں، مثالیں، مشقیں اور امتحانی تیاری کا مواد مرحلہ وار فراہم کیا جائے گا۔
           </p>
 
           <div class="subject-grid">
 
-            <article class="subject-card" id="biology">
+            <a href="Biology/index.html" class="subject-card" id="biology">
               <h4>Biology</h4>
-            </article>
+            </a>
 
-            <article class="subject-card" id="chemistry">
+            <a href="Chemistry/index.html" class="subject-card" id="chemistry">
               <h4>Chemistry</h4>
-            </article>
+            </a>
 
-            <article class="subject-card" id="physics">
+            <a href="Physics/index.html" class="subject-card" id="physics">
               <h4>Physics</h4>
-            </article>
+            </a>
 
-            <article class="subject-card" id="english">
+            <a href="Mathematics/index.html" class="subject-card" id="mathematics">
+              <h4>Mathematics</h4>
+            </a>
+
+            <a href="English/index.html" class="subject-card" id="english">
               <h4>English</h4>
-            </article>
+            </a>
 
-            <article class="subject-card" id="urdu">
+            <a href="Urdu/index.html" class="subject-card" id="urdu">
               <h4>Urdu</h4>
-            </article>
+            </a>
 
-            <article class="subject-card" id="islamiat">
-              <h4>Islamiat</h4>
-            </article>
+            <a href="Islamiat/index.html" class="subject-card" id="islamiat">
+              <h4>اسلامیات</h4>
+            </a>
+
+            <a href="Quran/index.html" class="subject-card" id="quran">
+              <h4>مطالعہ قرآن حکیم</h4>
+            </a>
 
           </div>
 
@@ -569,7 +858,7 @@ img{
           </h3>
 
           <p>
-            ہم رٹنے کے بجائے سمجھنے، بے منصوبہ محنت کے بجائے منظم تیاری اور مایوسی کے بجائے مسلسل کوشش کا راستہ اختیار کریں گے۔ ہم ہر مضمون کی بنیادی معلومات اور تصورات پر مضبوط گرفت حاصل کریں گے۔ ہمارا مقصد اچھے تعلیمی نتائج کے ساتھ واضح سوچ، علمی دیانت اور ذمہ دار کردار پیدا کرنا ہے۔
+            ہم رٹنے کے بجائے سمجھنے، بے منصوبہ محنت کے بجائے منظم تیاری اور مایوسی کے بجائے مسلسل کوشش کا راستہ اختیار کریں گے۔ ہمارا مقصد ہر مضمون میں مضبوط علمی بنیاد، واضح سوچ، خود اعتمادی اور علمی دیانت پیدا کرنا ہے۔
           </p>
 
           <div class="highlight-box center">
@@ -607,6 +896,10 @@ img{
           <span class="class-name">Physics</span>
         </a>
 
+        <a href="Mathematics/index.html" class="class-tab">
+          <span class="class-name">Mathematics</span>
+        </a>
+
         <a href="English/index.html" class="class-tab">
           <span class="class-name">English</span>
         </a>
@@ -617,6 +910,10 @@ img{
 
         <a href="Islamiat/index.html" class="class-tab">
           <span class="class-name">Islamiat</span>
+        </a>
+
+        <a href="Quran/index.html" class="class-tab">
+          <span class="class-name">Quran Kareem</span>
         </a>
 
         <a href="Dictionary/index.html" class="class-tab utility-tab">
@@ -687,7 +984,7 @@ img{
   <span>Subjects</span>
 </button>
 
-<script>
+<script id="iae-first-year-navigation">
 (function(){
 
   'use strict';
@@ -696,7 +993,7 @@ img{
   const content = document.getElementById('level1-main-page');
   const layout = document.querySelector('.level1-layout');
   const handle = document.getElementById('navHandle');
-  const header = document.querySelector('.site-header');
+  const header = document.querySelector('.academy-global-header');
   const pageContainer = document.getElementById('pageContainer');
   const previousButton = document.getElementById('previousPageButton');
 
@@ -704,13 +1001,13 @@ img{
     return;
   }
 
-  /* Set the fixed elements according to the actual header height. */
+  /* Synchronize fixed elements with the approved global header. */
 
   function syncFixedShell(){
 
     const headerHeight = header
       ? header.getBoundingClientRect().height
-      : 0;
+      : 76;
 
     pageContainer.style.top = headerHeight + 'px';
     nav.style.top = headerHeight + 'px';
@@ -723,9 +1020,14 @@ img{
 
   syncFixedShell();
 
-  window.addEventListener('resize',syncFixedShell,{passive:true});
+  window.addEventListener(
+    'resize',
+    syncFixedShell,
+    {passive:true}
+  );
 
   if(window.visualViewport){
+
     window.visualViewport.addEventListener(
       'resize',
       syncFixedShell,
@@ -980,4 +1282,4 @@ img{
 <div class="screen-frame" aria-hidden="true"></div>
 
 </body>
-  </html>
+</html>
