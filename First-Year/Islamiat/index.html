@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl" data-page="first-year-islamiat">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>اسلامیات | فرسٹ ایئر | Imperial Academy of Education</title>
+
+<!-- IAE Theme Initialization: Follow Device System Appearance -->
+<script id="iae-theme-init">
+(function(){
+
+ const media=window.matchMedia
+  ?window.matchMedia('(prefers-color-scheme: dark)')
+  :null;
+
+ const applySystemTheme=()=>{
+
+  const dark=media?media.matches:false;
+
+  document.documentElement.setAttribute(
+   'data-theme',
+   dark?'dark':'light'
+  );
+
+  document.documentElement.dataset.themeSource='system';
+ };
+
+ applySystemTheme();
+
+ if(media){
+
+  if(media.addEventListener){
+   media.addEventListener('change',applySystemTheme);
+  }else if(media.addListener){
+   media.addListener(applySystemTheme);
+  }
+ }
+
+ window.__IAE_THEME__={
+  applySystemTheme
+ };
+
+})();
+</script>
+
+<style>
+:root{
+ --iae-logo-image:url("https://raw.githubusercontent.com/nooribabajan/imperial-academy/6d105e3eafa314c47af7bf0655fb7a4cd0fe44a7/IAE-logo-final.png");
+
+ --theme-paper:#fffdf8;
+ --theme-surface:#ffffff;
+ --theme-background:#f3f0e8;
+ --theme-text:#24332f;
+ --theme-muted:#52635c;
+ --theme-border:#d9dfd9;
+ --theme-accent:#c79d32;
+
+ --green:#173e34;
+ --green2:#285b4b;
+}
+
+*{box-sizing:border-box}
+
+html{
+ scroll-behavior:smooth;
+ width:100%;
+ height:100%;
+}
+
+body{
+ margin:0;
+ width:100%;
+ height:100%;
+ overflow:hidden;
+ background:#f3f0e8;
+ color:#24332f;
+ font-family:"Noto Naskh Arabic",Arial,sans-serif;
+ line-height:1.9;
+ overflow-wrap:anywhere;
+ -webkit-text-size-adjust:100%;
+ text-size-adjust:100%;
+}
+
+/* =====================================================
+   IAE GLOBAL HEADER
+   Approved Chapter 9 reference layout.
+
+   Left: Academy name and subtitle
+   Right: Original IAE logo
+
+   Theme follows device system appearance.
+   No manual theme button.
+   ===================================================== */
+
+.academy-global-header{
+ background:var(--green);
+ color:#fff;
+ border-bottom:4px solid #c9a95b;
+ position:fixed;
+ top:0;
+ left:0;
+ right:0;
+ z-index:1000;
+ box-shadow:0 3px 12px rgba(0,0,0,.12);
+}
+
+.academy-global-header-inner{
+ min-height:76px;
+ max-width:1240px;
+ margin:auto;
+ padding:10px 18px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:18px;
+ direction:ltr;
+ position:relative;
+}
+
+.academy-global-brand{
+ text-align:left;
+ order:1;
+ min-width:0;
+ flex:0 1 auto;
+}
+
+.academy-global-brand h1{
+ margin:0;
+ font-family:Inter,Arial,sans-serif;
+ font-size:22px;
+ font-weight:700;
+ line-height:1.25;
+ color:#fff;
+ white-space:normal;
+}
+
+.academy-global-subtitle{
+ font-family:Inter,Arial,sans-serif;
+ font-size:12px;
+ opacity:.85;
+ margin-top:3px;
+ line-height:1.35;
+ color:#fff;
+}
+
+.academy-global-logo{
+ order:2;
+ flex:0 0 auto;
+ margin-inline:auto;
+}
+
+.academy-global-logo::before{
+ content:"";
+ display:block;
+ width:58px;
+ height:58px;
+ background-image:var(--iae-logo-image);
+ background-repeat:no-repeat;
+ background-position:center;
+ background-size:contain;
+}
+
+:root[data-theme="dark"] .academy-global-header{
+ background:#1C3828!important;
+ border-bottom-color:#A5D17E!important;
+}
+
+:root[data-theme="dark"] .academy-global-header-inner{
+ color:#E4EEE7!important;
+}
+
+/* =====================================================
+   MAIN PAGE SHELL
+   ===================================================== */
+
+.page-container{
+ position:fixed;
+ top:76px;
+ left:3px;
+ right:3px;
+ bottom:3px;
+ overflow:hidden;
+ min-width:0;
+ border-radius:0 0 10px 10px;
+}
+
+.level1-layout{
+ position:absolute;
+ inset:0;
+ width:100%;
+ max-width:100%;
+ height:100%;
+ margin:0;
+ padding:20px 250px 0 0;
+ display:block;
+ overflow-y:auto;
+ overflow-x:hidden;
+ overscroll-behavior:contain;
+ direction:rtl;
+ transition:padding-right .22s ease;
+ scrollbar-gutter:stable;
+ min-width:0;
+}
+
+.level1-layout.nav-expanded{
+ padding-right:0;
+}
+
+.reading-container{
+ display:block;
+ width:100%;
+ max-width:100%;
+ min-width:0;
+ direction:rtl;
+ padding:0;
+ margin:0;
+}
+
+.level1-content{
+ display:block;
+ width:100%;
+ max-width:100%;
+ min-width:0;
+ direction:rtl;
+ text-align:right;
+ background:#fffdf8;
+ border-radius:22px;
+ padding:40px;
+ border:1px solid rgba(199,157,50,.35);
+ box-shadow:0 8px 25px rgba(0,0,0,.08);
+ overflow-wrap:anywhere;
+ word-break:normal;
+ container-type:inline-size;
+}
+
+.introduction{
+ width:100%;
+ max-width:1000px;
+ min-width:0;
+ margin:30px auto;
+}
+
+.introduction p{
+ margin:0 0 22px;
+ font-size:clamp(.96rem,1.6vw,1.1rem);
+ overflow-wrap:break-word;
+}
+
+.section-title{
+ color:#173f35;
+ margin:42px 0 15px;
+ font-size:clamp(1.4rem,3vw,2rem);
+ line-height:1.7;
+}
+
+.highlight-box{
+ background:#f7efd7;
+ border-right:5px solid #c79d32;
+ padding:20px;
+ border-radius:12px;
+ margin:25px 0;
+ color:#173f35;
+ overflow-wrap:break-word;
+}
+
+.highlight-box ul{
+ padding-right:25px;
+ padding-left:0;
+}
+
+.center{text-align:center}
+
+/* =====================================================
+   ISLAMIAT LECTURE NAVIGATION
+   ===================================================== */
+
+.class-navigation{
+ position:fixed;
+ right:20px;
+ top:76px;
+ bottom:12px;
+ max-height:calc(100dvh - 120px);
+ overflow-y:auto;
+ overflow-x:hidden;
+ overscroll-behavior:contain;
+ width:230px;
+ z-index:900;
+ direction:rtl;
+ transition:transform .22s ease,opacity .22s ease;
+ will-change:transform,opacity;
+}
+
+.class-navigation.nav-hidden{
+ transform:translateX(calc(100% + 24px));
+ opacity:0;
+ pointer-events:none;
+}
+
+.class-heading{
+ background:linear-gradient(135deg,#123c34,#285c4d);
+ color:#f4d77b;
+ text-align:center;
+ padding:12px 8px;
+ border-radius:12px 12px 0 0;
+ font-family:"Noto Naskh Arabic",Arial,sans-serif;
+ font-weight:bold;
+ margin-bottom:0;
+}
+
+.class-tabs{
+ display:flex;
+ flex-direction:column;
+ gap:0;
+}
+
+.class-tab{
+ display:flex;
+ width:100%;
+ height:42px;
+ min-height:42px;
+ flex:0 0 42px;
+ align-items:center;
+ justify-content:center;
+ text-decoration:none;
+ text-align:center;
+ background:#fff;
+ color:#173f35;
+ padding:4px 6px;
+ margin:0;
+ border:0;
+ border-right:3px solid #c79d32;
+ transition:background .18s,color .18s;
+}
+
+.class-tab:hover{
+ background:#f5f0e4;
+}
+
+.class-tab.active{
+ background:#23834a;
+ border-right-color:#14552f;
+ color:#fff;
+}
+
+.class-name{
+ display:block;
+ font-family:Arial,"Noto Naskh Arabic",sans-serif;
+ font-weight:bold;
+ font-size:.9rem;
+ line-height:1.5;
+ white-space:nowrap;
+}
+
+.class-tab.active .class-name{
+ color:#f4d77b;
+}
+
+.lecture-status{
+ display:flex;
+ width:100%;
+ min-height:42px;
+ align-items:center;
+ justify-content:center;
+ padding:6px;
+ background:#fff;
+ color:#52635c;
+ border-right:3px solid #c79d32;
+ font:.72rem/1.8 "Noto Naskh Arabic",Arial,sans-serif;
+ text-align:center;
+}
+
+/* =====================================================
+   NAVIGATION REVEAL HANDLE
+   ===================================================== */
+
+.nav-handle{
+ position:fixed;
+ right:0;
+ top:75px;
+ width:34px;
+ min-height:108px;
+ z-index:960;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ background:linear-gradient(135deg,#123c34,#285c4d);
+ color:#f4d77b;
+ border:1px solid #c79d32;
+ border-right:0;
+ border-radius:12px 0 0 12px;
+ box-shadow:0 5px 16px rgba(0,0,0,.18);
+ cursor:pointer;
+ opacity:0;
+ pointer-events:none;
+ transition:opacity .22s ease;
+}
+
+.nav-handle.visible{
+ opacity:1;
+ pointer-events:auto;
+}
+
+.nav-handle span{
+ font:700 .62rem/1 Arial,sans-serif;
+ writing-mode:vertical-rl;
+ transform:rotate(180deg);
+ letter-spacing:.4px;
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+.site-footer{
+ position:relative;
+ right:-250px;
+ width:calc(100% + 265px);
+ max-width:none;
+ background:#123c34;
+ color:#fff;
+ text-align:center;
+ padding:14px 15px;
+ border-top:4px solid #c79d32;
+}
+
+.site-footer strong{
+ color:#f4d77b;
+}
+
+.previous-page-tab{
+ display:inline-block;
+ margin-top:5px;
+ padding:2px 10px;
+ border:1px solid rgba(244,215,123,.35);
+ border-radius:7px;
+ background:rgba(255,255,255,.06);
+ color:rgba(255,255,255,.72);
+ font:400 .78rem/1.6 Arial,sans-serif;
+ cursor:pointer;
+ transition:background .2s,color .2s,border-color .2s;
+}
+
+.previous-page-tab:hover,
+.previous-page-tab:focus-visible{
+ background:rgba(255,255,255,.12);
+ color:#f4d77b;
+ border-color:rgba(244,215,123,.55);
+ outline:none;
+}
+
+.level1-layout.nav-expanded .site-footer{
+ right:0;
+ width:calc(100% + 15px);
+}
+
+/* =====================================================
+   CONTENT OVERFLOW PROTECTION
+   ===================================================== */
+
+.level1-content p,
+.level1-content li,
+.level1-content h1,
+.level1-content h2,
+.level1-content h3,
+.level1-content h4,
+.highlight-box,
+.section-title{
+ min-width:0;
+ max-width:100%;
+ overflow-wrap:anywhere;
+ word-break:normal;
+ box-sizing:border-box;
+}
+
+img{
+ max-width:100%;
+ height:auto;
+}
+
+.screen-frame{
+ position:fixed;
+ inset:0;
+ z-index:2000;
+ border:3px solid #c79d32;
+ pointer-events:none;
+ box-sizing:border-box;
+}
+
+/* =====================================================
+   IAE TEMPLATE DARK MODE
+   Automatically activated by device system setting.
+   ===================================================== */
+
+:root[data-theme="dark"]{
+ --theme-paper:#111A15;
+ --theme-surface:#293A2E;
+ --theme-background:#111A15;
+ --theme-text:#F0F6F1;
+ --theme-muted:#CEDBD1;
+ --theme-border:#536B59;
+ --theme-accent:#B6EFC0;
+}
+
+:root[data-theme="dark"] body{
+ background:var(--theme-background);
+ color:var(--theme-text);
+}
+
+:root[data-theme="dark"] .level1-content{
+ background:var(--theme-paper);
+ color:var(--theme-text);
+ border-color:var(--theme-border);
+ box-shadow:0 8px 25px rgba(0,0,0,.35);
+}
+
+:root[data-theme="dark"] .section-title{
+ color:#B6EFC0;
+}
+
+:root[data-theme="dark"] .highlight-box{
+ background:#26372D;
+ color:#E5ECE7;
+ border-right-color:#B6EFC0;
+}
+
+:root[data-theme="dark"] .class-tab,
+:root[data-theme="dark"] .lecture-status{
+ background:#293A2E;
+ color:#F0F6F1;
+ border-color:#536B59;
+}
+
+:root[data-theme="dark"] .class-tab:hover{
+ background:#344B3A;
+}
+
+:root[data-theme="dark"] .class-tab.active{
+ background:#24543A;
+ border-right-color:#B6EFC0;
+ color:#FFFFFF;
+}
+
+:root[data-theme="dark"] .class-tab.active .class-name{
+ color:#F2D58A;
+}
+
+:root[data-theme="dark"] .class-heading{
+ background:linear-gradient(135deg,#172B20,#304438);
+ color:#F2D58A;
+}
+
+:root[data-theme="dark"] .nav-handle{
+ background:#173e34;
+ border-color:#536B59;
+}
+
+:root[data-theme="dark"] .site-footer{
+ background:#172B20;
+ border-top-color:#536B59;
+}
+
+:root[data-theme="dark"] .previous-page-tab{
+ color:#E5ECE7;
+ border-color:#536B59;
+}
+
+:root[data-theme="dark"] .previous-page-tab:hover{
+ color:#F2D58A;
+ background:#293A2E;
+}
+
+/* =====================================================
+   REFERENCE HEADER RESPONSIVE GEOMETRY
+   ===================================================== */
+
+@media(max-width:760px){
+
+ .academy-global-header-inner{
+  min-height:68px;
+  padding:8px 10px;
+  gap:18px;
+ }
+
+ .academy-global-brand{
+  width:190px;
+  transform:scaleX(.68);
+  transform-origin:left center;
+  flex:0 1 auto;
+ }
+
+ .academy-global-brand h1{
+  font-size:16px;
+  white-space:nowrap;
+ }
+
+ .academy-global-subtitle{
+  font-size:10px;
+  white-space:nowrap;
+ }
+
+ .academy-global-logo{
+  transform:translateX(-30px);
+ }
+
+ .academy-global-logo::before{
+  width:48px;
+  height:48px;
+ }
+}
+
+/* =====================================================
+   MOBILE PAGE LAYOUT
+   ===================================================== */
+
+@media(max-width:700px){
+
+ .level1-layout{
+  padding:12px 6px 0;
+ }
+
+ .level1-content{
+  padding:20px 13px;
+  border-radius:15px;
+ }
+
+ .class-navigation{
+  right:6px;
+  top:68px;
+  bottom:8px;
+  width:105px;
+  max-height:calc(100dvh - 86px);
+ }
+
+ .nav-handle{
+  top:67px;
+  width:30px;
+  min-height:92px;
+ }
+
+ .class-heading{
+  font-size:.65rem;
+  padding:7px 3px;
+ }
+
+ .class-tab{
+  height:42px;
+  min-height:42px;
+  flex-basis:42px;
+  padding:4px 3px;
+  border-right-width:3px;
+ }
+
+ .class-name{
+  font-size:.62rem;
+  line-height:1.5;
+ }
+
+ .lecture-status{
+  font-size:.58rem;
+  padding:5px 2px;
+ }
+
+ .introduction p{
+  font-size:clamp(.86rem,3.7vw,1rem);
+ }
+
+ .section-title{
+  font-size:1.35rem;
+ }
+
+ .site-footer{
+  right:-6px;
+  width:calc(100% + 27px);
+ }
+
+ .level1-layout.nav-expanded .site-footer{
+  right:0;
+  width:calc(100% + 21px);
+ }
+}
+
+@media(max-width:360px){
+
+ .academy-global-header-inner{
+  padding-left:7px;
+  padding-right:7px;
+  gap:18px;
+ }
+
+ .academy-global-brand{
+  width:190px;
+ }
+
+ .academy-global-brand h1{
+  font-size:16px;
+ }
+
+ .academy-global-subtitle{
+  font-size:10px;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header class="academy-global-header">
+ <div class="academy-global-header-inner">
+
+  <div class="academy-global-brand">
+
+   <h1>Imperial Academy of Education</h1>
+
+   <div class="academy-global-subtitle">
+    Interactive Academy Learning System
+   </div>
+
+  </div>
+
+  <div
+   class="academy-global-logo"
+   role="img"
+   aria-label="Imperial Academy logo"
+  ></div>
+
+ </div>
+</header>
+
+<div class="page-container" id="pageContainer">
+
+ <div class="level1-layout">
+
+  <div class="reading-container">
+
+   <main class="level1-content" id="level1-main-page">
+
+    <section class="introduction">
+
+     <h3 class="section-title">
+      📖 اسلامیات — فرسٹ ایئر
+     </h3>
+
+     <p>
+      اسلامیات ایک اہم مضمون ہے جو ہمیں اسلام کی بنیادی تعلیمات، عقائد، عبادات، اخلاق، سیرتِ نبوی ﷺ اور اسلامی معاشرت کے اصولوں سے روشناس کراتا ہے۔ اس مضمون کا مقصد صرف معلومات حاصل کرنا نہیں بلکہ قرآن و سنت کی روشنی میں صحیح فہم، اچھے کردار، ذمہ دارانہ طرزِ زندگی اور عملی رہنمائی پیدا کرنا بھی ہے۔
+     </p>
+
+     <p>
+      فرسٹ ایئر اسلامیات میں آپ مقررہ نصاب کے مطابق قرآنِ مجید کی تعلیمات، احادیثِ مبارکہ، بنیادی اسلامی عقائد، عبادات، سیرتِ رسول ﷺ، اسلامی اخلاقیات اور معاشرتی و انفرادی زندگی سے متعلق اہم موضوعات کا مطالعہ کریں گے۔ ہر سبق میں بنیادی مفہوم، اہم نکات، وضاحت، متعلقہ تعلیمات اور امتحانی تیاری پر توجہ دی جائے گی۔
+     </p>
+
+     <h3 class="section-title">
+      📘 اپنے اسباق منتخب کریں
+     </h3>
+
+     <p>
+      بائیں یا دائیں جانب موجود لیکچرز نیویگیشن پینل سے اپنا مطلوبہ سبق منتخب کریں۔ ہر سبق میں متعلقہ موضوع کی واضح وضاحت، اہم معلومات، بنیادی تصورات، عملی رہنمائی اور مشقیں فراہم کی جائیں گی تاکہ آپ موضوع کو سمجھ سکیں اور اپنی تعلیمی تیاری بہتر بنا سکیں۔
+     </p>
+
+     <div class="highlight-box">
+      <strong>مطالعے کا طریقہ:</strong>
+      <ul>
+       <li>ہر سبق کو توجہ سے پڑھیں اور اس کے بنیادی مفہوم کو سمجھیں۔</li>
+       <li>قرآنی آیات اور احادیثِ مبارکہ کا ترجمہ اور مفہوم سمجھنے کی کوشش کریں۔</li>
+       <li>اسلامی عقائد، عبادات اور بنیادی تعلیمات کو درست طور پر سمجھیں۔</li>
+       <li>سیرتِ نبوی ﷺ کے واقعات سے حاصل ہونے والے اسباق پر غور کریں۔</li>
+       <li>اسلامی اخلاق، حقوق العباد اور معاشرتی ذمہ داریوں کو اپنی عملی زندگی سے جوڑیں۔</li>
+       <li>اہم سوالات کے جوابات اپنے الفاظ میں لکھنے اور بیان کرنے کی مشق کریں۔</li>
+       <li>سبق کے آخر میں دی گئی مشقوں اور سوالات کے ذریعے اپنی سمجھ کا جائزہ لیں۔</li>
+      </ul>
+     </div>
+
+     <h3 class="section-title">
+      🎯 ہمارا مقصد
+     </h3>
+
+     <p>
+      ہمارا مقصد طلبہ میں اسلامی تعلیمات کی درست سمجھ، قرآن و سنت سے وابستگی، اچھے اخلاق، مثبت کردار اور ذمہ دارانہ طرزِ زندگی کو فروغ دینا ہے۔ ہم چاہتے ہیں کہ طلبہ اسلامی اصولوں کو سمجھیں، ان پر غور کریں اور اپنی انفرادی و اجتماعی زندگی میں ان سے رہنمائی حاصل کریں۔
+     </p>
+
+     <div class="highlight-box center">
+      <strong>
+       اسلامی تعلیمات کو سمجھیں، علم و کردار میں بہتری پیدا کریں، اور اپنی زندگی کو قرآن و سنت کی روشنی میں سنواریں۔
+      </strong>
+     </div>
+
+    </section>
+
+   </main>
+  </div>
+
+  <aside
+   class="class-navigation"
+   id="classNavigation"
+   aria-label="اسلامیات کے لیکچرز اور تعلیمی سہولیات"
+  >
+
+   <div class="class-heading">
+    لیکچرز
+   </div>
+
+   <nav class="class-tabs subject-tabs" id="classTabs">
+
+    <!-- Dynamic Islami01, Islami02, Islami03... links are inserted here. -->
+
+    <div class="lecture-status" id="lectureStatus" aria-live="polite">
+     لیکچرز لوڈ ہو رہے ہیں...
+    </div>
+
+    <a href="Dictionary/index.html" class="class-tab utility-tab">
+     <span class="class-name">Dictionary</span>
+    </a>
+
+    <a href="Revision/index.html" class="class-tab utility-tab">
+     <span class="class-name">Revision</span>
+    </a>
+
+    <a href="Strategies/index.html" class="class-tab utility-tab">
+     <span class="class-name">Strategies</span>
+    </a>
+
+    <a href="Practical/index.html" class="class-tab utility-tab">
+     <span class="class-name">Practical</span>
+    </a>
+
+    <a href="Readiness/index.html" class="class-tab utility-tab">
+     <span class="class-name">Readiness</span>
+    </a>
+
+    <a href="Search/index.html" class="class-tab utility-tab">
+     <span class="class-name">Search</span>
+    </a>
+
+    <a href="Exam/index.html" class="class-tab utility-tab">
+     <span class="class-name">Exam</span>
+    </a>
+
+    <a href="HTC/index.html" class="class-tab utility-tab">
+     <span class="class-name">HTC</span>
+    </a>
+
+   </nav>
+  </aside>
+
+  <footer class="site-footer">
+
+   <strong>
+    Imperial Academy of Education
+   </strong>
+
+   <br>
+
+   <button
+    class="previous-page-tab"
+    id="previousPageButton"
+    type="button"
+    aria-label="پچھلے صفحے پر واپس جائیں"
+   >
+    ‹ پچھلا صفحہ
+   </button>
+
+  </footer>
+
+ </div>
+</div>
+
+<button
+ class="nav-handle"
+ id="navHandle"
+ type="button"
+ aria-label="اسلامیات کے لیکچرز کی نیویگیشن دکھائیں"
+ aria-controls="classNavigation"
+ aria-expanded="true"
+>
+ <span>لیکچرز</span>
+</button>
+
+<script id="iae-islamiat-index">
+
+(function(){
+
+ 'use strict';
+
+ const nav=document.getElementById('classNavigation');
+ const content=document.getElementById('level1-main-page');
+ const layout=document.querySelector('.level1-layout');
+ const handle=document.getElementById('navHandle');
+ const header=document.querySelector('.academy-global-header');
+ const pageContainer=document.getElementById('pageContainer');
+ const previousButton=document.getElementById('previousPageButton');
+ const classTabs=document.getElementById('classTabs');
+ const lectureStatus=document.getElementById('lectureStatus');
+
+ if(
+  !nav||
+  !content||
+  !layout||
+  !handle||
+  !pageContainer||
+  !classTabs
+ ){
+  return;
+ }
+
+ /* Fixed shell positioning. */
+
+ function syncFixedShell(){
+
+  const headerHeight=header
+   ?header.getBoundingClientRect().height
+   :0;
+
+  pageContainer.style.top=headerHeight+'px';
+  nav.style.top=headerHeight+'px';
+
+  nav.style.maxHeight=
+   'calc(100dvh - '+(headerHeight+24)+'px)';
+
+  handle.style.top=(headerHeight-1)+'px';
+ }
+
+ syncFixedShell();
+
+ window.addEventListener(
+  'resize',
+  syncFixedShell,
+  {passive:true}
+ );
+
+ if(window.visualViewport){
+
+  window.visualViewport.addEventListener(
+   'resize',
+   syncFixedShell,
+   {passive:true}
+  );
+ }
+
+ /* Mark current page navigation link. */
+
+ function markActiveTab(){
+
+  classTabs.querySelectorAll('.class-tab').forEach(function(tab){
+
+   tab.classList.remove('active');
+
+   if(tab.tagName!=='A'||!tab.href){
+    return;
+   }
+
+   try{
+
+    const target=new URL(tab.href,location.href);
+
+    if(target.pathname===location.pathname){
+     tab.classList.add('active');
+    }
+
+   }catch(error){
+    /* Ignore invalid URLs. */
+   }
+  });
+ }
+
+ /* Dynamically discover Islamiat lecture folders from GitHub. */
+
+ async function loadIslamiatLectures(){
+
+  const apiURL=
+   'https://api.github.com/repos/nooribabajan/IAE/contents/First-Year/Islamiat';
+
+  try{
+
+   const response=await fetch(apiURL,{
+    headers:{
+     Accept:'application/vnd.github+json'
+    },
+    cache:'no-store'
+   });
+
+   if(!response.ok){
+    throw new Error('GitHub API response: '+response.status);
+   }
+
+   const items=await response.json();
+
+   if(!Array.isArray(items)){
+    throw new Error('Invalid folder listing.');
+   }
+
+   const lectures=items
+    .filter(function(item){
+
+     return(
+      item.type==='dir'&&
+      /^Islami\d+$/i.test(item.name)
+     );
+
+    })
+    .sort(function(a,b){
+
+     const numberA=parseInt(a.name.match(/\d+/)[0],10);
+     const numberB=parseInt(b.name.match(/\d+/)[0],10);
+
+     return numberA-numberB;
+    });
+
+   if(lectureStatus){
+    lectureStatus.remove();
+   }
+
+   if(lectures.length===0){
+
+    showLectureMessage('ابھی کوئی سبق موجود نہیں۔');
+    return;
+   }
+
+   const fragment=document.createDocumentFragment();
+
+   lectures.forEach(function(lecture){
+
+    const link=document.createElement('a');
+
+    link.className='class-tab';
+    link.href='./'+encodeURIComponent(lecture.name)+'/index.html';
+
+    const label=document.createElement('span');
+
+    label.className='class-name';
+    label.textContent=lecture.name;
+
+    link.appendChild(label);
+    fragment.appendChild(link);
+   });
+
+   const firstUtilityTab=
+    classTabs.querySelector('.utility-tab');
+
+   classTabs.insertBefore(fragment,firstUtilityTab);
+
+   markActiveTab();
+
+  }catch(error){
+
+   console.error('Islamiat lecture loading failed:',error);
+
+   if(lectureStatus){
+    lectureStatus.remove();
+   }
+
+   showLectureMessage('لیکچرز لوڈ نہیں ہو سکے۔');
+  }
+ }
+
+ function showLectureMessage(message){
+
+  const status=document.createElement('div');
+
+  status.className='lecture-status';
+  status.textContent=message;
+  status.setAttribute('role','status');
+
+  const firstUtilityTab=
+   classTabs.querySelector('.utility-tab');
+
+  classTabs.insertBefore(status,firstUtilityTab);
+ }
+
+ loadIslamiatLectures();
+
+ /* Navigation visibility and interaction lock. */
+
+ let interactionLock=false;
+ let lockTimer=null;
+
+ function lockNavigationForOneSecond(){
+
+  interactionLock=true;
+
+  nav.style.pointerEvents='none';
+  handle.style.pointerEvents='none';
+
+  if(lockTimer!==null){
+   clearTimeout(lockTimer);
+  }
+
+  lockTimer=setTimeout(function(){
+
+   interactionLock=false;
+
+   nav.style.pointerEvents='';
+   handle.style.pointerEvents='';
+
+   lockTimer=null;
+
+  },1000);
+ }
+
+ function hideNavigation(){
+
+  if(interactionLock){
+   return;
+  }
+
+  nav.classList.add('nav-hidden');
+  layout.classList.add('nav-expanded');
+
+  handle.classList.add('visible');
+  handle.setAttribute('aria-expanded','false');
+ }
+
+ function showNavigation(){
+
+  if(interactionLock){
+   return;
+  }
+
+  nav.classList.remove('nav-hidden');
+  layout.classList.remove('nav-expanded');
+
+  handle.classList.remove('visible');
+  handle.setAttribute('aria-expanded','true');
+
+  lockNavigationForOneSecond();
+ }
+
+ content.addEventListener('click',hideNavigation);
+
+ layout.addEventListener(
+  'scroll',
+  hideNavigation,
+  {passive:true}
+ );
+
+ handle.addEventListener('click',function(event){
+
+  event.preventDefault();
+  event.stopPropagation();
+
+  showNavigation();
+ });
+
+ document.addEventListener('touchstart',function(event){
+
+  const touch=event.touches&&event.touches[0];
+
+  if(
+   touch&&
+   handle.classList.contains('visible')&&
+   touch.clientX>=window.innerWidth-60
+  ){
+   showNavigation();
+  }
+
+ },{passive:true});
+
+ /* Pinch zoom. */
+
+ const textSelector=
+  'h1,h2,h3,h4,p,li,blockquote,td,th,.highlight-box,.section-title';
+
+ let zoom=1;
+ let gesture=null;
+
+ const minZoom=1;
+ const maxZoom=2.5;
+
+ function collectText(){
+
+  content.querySelectorAll(textSelector).forEach(function(element){
+
+   if(!element.dataset.reflowBaseSize){
+
+    const baseSize=parseFloat(
+     getComputedStyle(element).fontSize
+    );
+
+    if(Number.isFinite(baseSize)&&baseSize>0){
+
+     element.dataset.reflowBaseSize=
+      String(baseSize);
+    }
+   }
+  });
+ }
+
+ function applyZoom(value){
+
+  zoom=Math.max(
+   minZoom,
+   Math.min(maxZoom,value)
+  );
+
+  collectText();
+
+  content.querySelectorAll(textSelector).forEach(function(element){
+
+   const baseSize=parseFloat(
+    element.dataset.reflowBaseSize||''
+   );
+
+   if(Number.isFinite(baseSize)&&baseSize>0){
+
+    element.style.fontSize=
+     (baseSize*zoom)+'px';
+   }
+
+   element.style.maxWidth='100%';
+   element.style.minWidth='0';
+   element.style.overflowWrap='anywhere';
+   element.style.boxSizing='border-box';
+  });
+ }
+
+ function touchDistance(touches){
+
+  return Math.hypot(
+   touches[0].clientX-touches[1].clientX,
+   touches[0].clientY-touches[1].clientY
+  );
+ }
+
+ content.style.touchAction='pan-y';
+
+ content.addEventListener('touchstart',function(event){
+
+  if(event.touches.length!==2){
+
+   if(event.touches.length<2){
+    gesture=null;
+   }
+
+   return;
+  }
+
+  if(!event.target.closest(textSelector)){
+   gesture=null;
+   return;
+  }
+
+  gesture={
+   distance:touchDistance(event.touches),
+   zoom:zoom
+  };
+
+ },{passive:true});
+
+ content.addEventListener('touchmove',function(event){
+
+  if(
+   !gesture||
+   event.touches.length!==2||
+   !gesture.distance
+  ){
+   return;
+  }
+
+  if(event.cancelable){
+   event.preventDefault();
+  }
+
+  applyZoom(
+   gesture.zoom*
+   (touchDistance(event.touches)/gesture.distance)
+  );
+
+ },{passive:false});
+
+ function endGesture(event){
+
+  if(!event.touches||event.touches.length<2){
+   gesture=null;
+  }
+ }
+
+ content.addEventListener('touchend',endGesture,{passive:true});
+ content.addEventListener('touchcancel',endGesture,{passive:true});
+
+ /* Previous page navigation. */
+
+ if(previousButton){
+
+  previousButton.addEventListener('click',function(){
+
+   window.location.assign('../index.html');
+
+  });
+ }
+
+ collectText();
+
+})();
+
+</script>
+
+<div class="screen-frame" aria-hidden="true"></div>
+
+</body>
+  </html>
