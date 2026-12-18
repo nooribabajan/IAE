@@ -1,799 +1,1296 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur" dir="rtl" data-page="first-year-chemistry">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Imperial Academy of Education</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Chemistry | First Year | Imperial Academy of Education</title>
+
+<!-- IAE Theme Initialization: Follow Device System Appearance -->
+<script id="iae-theme-init">
+(function(){
+
+ const media=window.matchMedia
+  ?window.matchMedia('(prefers-color-scheme: dark)')
+  :null;
+
+ const applySystemTheme=()=>{
+
+  const dark=media?media.matches:false;
+
+  document.documentElement.setAttribute(
+   'data-theme',
+   dark?'dark':'light'
+  );
+
+  document.documentElement.dataset.themeSource='system';
+ };
+
+ applySystemTheme();
+
+ if(media){
+
+  if(media.addEventListener){
+   media.addEventListener('change',applySystemTheme);
+  }else if(media.addListener){
+   media.addListener(applySystemTheme);
+  }
+ }
+
+ window.__IAE_THEME__={
+  applySystemTheme
+ };
+
+})();
+</script>
 
 <style>
-:root {
-    --green-dark: #123c34;
-    --green: #1f6654;
-    --gold: #c59b35;
-    --gold-light: #f2d46f;
-    --blue: #1769aa;
-    --purple: #7048a8;
-    --red: #b83b4b;
-    --cream: #fffaf0;
-    --text: #18332d;
+:root{
+ --iae-logo-image:url("https://raw.githubusercontent.com/nooribabajan/imperial-academy/6d105e3eafa314c47af7bf0655fb7a4cd0fe44a7/IAE-logo-final.png");
+
+ --theme-paper:#fffdf8;
+ --theme-surface:#ffffff;
+ --theme-background:#f3f0e8;
+ --theme-text:#24332f;
+ --theme-muted:#52635c;
+ --theme-border:#d9dfd9;
+ --theme-accent:#c79d32;
 }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+*{box-sizing:border-box}
+
+html{
+ scroll-behavior:smooth;
+ width:100%;
+ height:100%;
 }
 
-body {
-    min-height: 100vh;
-    font-family: Georgia, "Times New Roman", serif;
-    color: var(--text);
-    background:
-        radial-gradient(circle at 10% 10%, rgba(242,212,111,.20), transparent 25%),
-        radial-gradient(circle at 90% 20%, rgba(23,105,170,.13), transparent 25%),
-        linear-gradient(135deg, #f7f4e9, #eef6f2 50%, #f8f1df);
+body{
+ margin:0;
+ width:100%;
+ height:100%;
+ overflow:hidden;
+ background:#f3f0e8;
+ color:#24332f;
+ font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;
+ line-height:2.15;
+ overflow-wrap:anywhere;
+ -webkit-text-size-adjust:100%;
+ text-size-adjust:100%;
 }
 
-.top-bar {
-    height: 8px;
-    background: linear-gradient(
-        90deg, #123c34, #c59b35, #1769aa,
-        #7048a8, #b83b4b, #1f6654
-    );
+/* =====================================================
+   IAE GLOBAL HEADER
+   Exact structural and geometric layout from
+   the approved Chapter 9 reference.
+
+   Left: Academy name and subtitle
+   Right: Original IAE logo
+
+   Theme follows device system appearance.
+   No manual theme button.
+   ===================================================== */
+
+.academy-global-header{
+ background:var(--green);
+ color:#fff;
+ border-bottom:4px solid #c9a95b;
+ position:fixed;
+ top:0;
+ left:0;
+ right:0;
+ z-index:1000;
+ box-shadow:0 3px 12px rgba(0,0,0,.12);
 }
 
-header {
-    position: relative;
-    padding: 38px 20px 32px;
-    text-align: center;
-    background: linear-gradient(
-        135deg, rgba(18,60,52,.98), rgba(31,102,84,.96)
-    );
-    color: white;
-    overflow: hidden;
-    box-shadow: 0 8px 30px rgba(0,0,0,.16);
+:root{
+ --green:#173e34;
+ --green2:#285b4b;
 }
 
-header::before,
-header::after {
-    content: "";
-    position: absolute;
-    width: 190px;
-    height: 190px;
-    border: 1px solid rgba(242,212,111,.25);
-    border-radius: 50%;
+.academy-global-header-inner{
+ min-height:76px;
+ max-width:1240px;
+ margin:auto;
+ padding:10px 18px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:18px;
+ direction:ltr;
+ position:relative;
 }
 
-header::before {
-    left: -90px;
-    top: -90px;
+.academy-global-brand{
+ text-align:left;
+ order:1;
+ min-width:0;
+ flex:0 1 auto;
 }
 
-header::after {
-    right: -90px;
-    bottom: -100px;
+.academy-global-brand h1{
+ margin:0;
+ font-family:Inter,Arial,sans-serif;
+ font-size:22px;
+ font-weight:700;
+ line-height:1.25;
+ color:#fff;
+ white-space:normal;
 }
 
-.logo {
-    position: relative;
-    z-index: 2;
-    width: min(180px, 62vw);
-    margin: 0 auto 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-    border: 0;
-    box-shadow: none;
+.academy-global-subtitle{
+ font-family:Inter,Arial,sans-serif;
+ font-size:12px;
+ opacity:.85;
+ margin-top:3px;
+ line-height:1.35;
+ color:#fff;
 }
 
-.logo img {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 118px;
-    object-fit: contain;
-    background: transparent;
+.academy-global-logo{
+ order:2;
+ flex:0 0 auto;
+ margin-inline:auto;
 }
 
-.academy-name {
-    position: relative;
-    z-index: 2;
-    font-size: clamp(1.8rem, 6vw, 3.2rem);
-    letter-spacing: 3px;
-    font-weight: 700;
-    text-transform: uppercase;
-    text-shadow: 0 3px 10px rgba(0,0,0,.25);
+.academy-global-logo::before{
+ content:"";
+ display:block;
+ width:58px;
+ height:58px;
+ background-image:var(--iae-logo-image);
+ background-repeat:no-repeat;
+ background-position:center;
+ background-size:contain;
 }
 
-.academy-subtitle {
-    position: relative;
-    z-index: 2;
-    margin-top: 8px;
-    font-family: Arial, sans-serif;
-    font-size: .75rem;
-    letter-spacing: 3px;
-    color: var(--gold-light);
-    text-transform: uppercase;
+:root[data-theme="dark"] .academy-global-header{
+ background:#1C3828!important;
+ border-bottom-color:#A5D17E!important;
 }
 
-.motto {
-    position: relative;
-    z-index: 2;
-    margin: 18px auto 0;
-    max-width: 650px;
-    font-style: italic;
-    font-size: 1.05rem;
-    color: #f7f0d6;
+:root[data-theme="dark"] .academy-global-header-inner{
+ color:#E4EEE7!important;
 }
 
-.motto::before,
-.motto::after {
-    content: "◆";
-    color: var(--gold);
-    margin: 0 10px;
-    font-size: .6rem;
+/* =====================================================
+   MAIN PAGE SHELL
+   ===================================================== */
+
+.page-container{
+ position:fixed;
+ top:76px;
+ left:3px;
+ right:3px;
+ bottom:3px;
+ overflow:hidden;
+ min-width:0;
+ border-radius:0 0 10px 10px;
 }
 
-main {
-    width: min(1050px, 92%);
-    margin: 42px auto;
+.level1-layout{
+ position:absolute;
+ inset:0;
+ width:100%;
+ max-width:100%;
+ height:100%;
+ margin:0;
+ padding:20px 0 0 250px;
+ display:block;
+ overflow-y:auto;
+ overflow-x:hidden;
+ overscroll-behavior:contain;
+ direction:ltr;
+ transition:padding-left .22s ease;
+ scrollbar-gutter:stable;
+ min-width:0;
 }
 
-.welcome {
-    text-align: center;
-    margin-bottom: 30px;
+.level1-layout.nav-expanded{
+ padding-left:0;
 }
 
-.welcome .subject-label {
-    display: inline-block;
-    padding: 6px 16px;
-    border-radius: 20px;
-    background: rgba(197,155,53,.14);
-    border: 1px solid rgba(197,155,53,.45);
-    color: #8a6820;
-    font-family: Arial, sans-serif;
-    font-size: .72rem;
-    font-weight: bold;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
+.reading-container{
+ display:block;
+ width:100%;
+ max-width:100%;
+ min-width:0;
+ direction:rtl;
+ padding:0;
+ margin:0;
 }
 
-.welcome h2 {
-    color: var(--green-dark);
-    font-size: clamp(1.5rem, 4vw, 2.2rem);
-    margin-bottom: 8px;
+.level1-content{
+ display:block;
+ width:100%;
+ max-width:100%;
+ min-width:0;
+ direction:rtl;
+ background:#fffdf8;
+ border-radius:22px;
+ padding:40px;
+ border:1px solid rgba(199,157,50,.35);
+ box-shadow:0 8px 25px rgba(0,0,0,.08);
+ overflow-wrap:anywhere;
+ word-break:normal;
+ container-type:inline-size;
 }
 
-.welcome p {
-    font-family: Arial, sans-serif;
-    color: #61716d;
-    font-size: .92rem;
+.introduction{
+ width:100%;
+ max-width:1000px;
+ min-width:0;
+ margin:30px auto;
 }
 
-/* Two-column lecture layout */
-.lecture-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(20, 44px);
-    grid-auto-flow: column;
-    gap: 1px;
+.introduction p{
+ margin:0 0 22px;
+ font-size:clamp(.96rem,1.6vw,1.1rem);
+ overflow-wrap:break-word;
 }
 
-.lecture-card {
-    position: relative;
-    min-width: 0;
-    height: 44px;
-    padding: 4px 8px;
-    border-radius: 6px;
-    text-decoration: none;
-    color: white;
-    overflow: hidden;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 8px;
-    text-align: left;
-    box-shadow: 0 3px 8px rgba(0,0,0,.12);
-    transition: transform .18s ease, box-shadow .18s ease;
+.section-title{
+ color:#173f35;
+ margin:42px 0 15px;
+ font-size:clamp(1.4rem,3vw,2rem);
+ line-height:1.6;
 }
 
-.lecture-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        135deg, rgba(255,255,255,.17), transparent 55%
-    );
+.highlight-box{
+ background:#f7efd7;
+ border-right:5px solid #c79d32;
+ padding:20px;
+ border-radius:12px;
+ margin:25px 0;
+ color:#173f35;
+ overflow-wrap:break-word;
 }
 
-.lecture-card::after {
-    content: "";
-    position: absolute;
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-    border: 1px solid rgba(255,255,255,.14);
-    right: -24px;
-    bottom: -24px;
+.center{text-align:center}
+
+/* =====================================================
+   LECTURE NAVIGATION
+   ===================================================== */
+
+.class-navigation{
+ position:fixed;
+ left:20px;
+ top:76px;
+ bottom:12px;
+ max-height:calc(100dvh - 120px);
+ overflow-y:auto;
+ overflow-x:hidden;
+ overscroll-behavior:contain;
+ width:230px;
+ z-index:900;
+ direction:rtl;
+ transition:transform .22s ease,opacity .22s ease;
+ will-change:transform,opacity;
 }
 
-.lecture-card:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 12px rgba(0,0,0,.18);
+.class-navigation.nav-hidden{
+ transform:translateX(calc(-100% - 24px));
+ opacity:0;
+ pointer-events:none;
 }
 
-.lecture-number {
-    position: relative;
-    z-index: 2;
-    width: 27px;
-    height: 27px;
-    min-width: 27px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
-    background: rgba(255,255,255,.16);
-    border: 1px solid rgba(255,255,255,.4);
-    font-family: Arial, sans-serif;
-    font-size: .68rem;
-    font-weight: bold;
+.class-heading{
+ background:linear-gradient(135deg,#123c34,#285c4d);
+ color:#f4d77b;
+ text-align:center;
+ padding:12px 8px;
+ border-radius:12px 12px 0 0;
+ font-family:Arial,sans-serif;
+ font-weight:bold;
+ margin-bottom:0;
 }
 
-.lecture-title {
-    position: relative;
-    z-index: 2;
-    font-size: .82rem;
-    font-weight: bold;
-    line-height: 1;
-    white-space: nowrap;
+.class-tabs{
+ display:flex;
+ flex-direction:column;
+ gap:0;
 }
 
-.lecture-caption {
-    position: relative;
-    z-index: 2;
-    margin: 0 0 0 auto;
-    font-family: Arial, sans-serif;
-    font-size: .58rem;
-    opacity: .82;
-    white-space: nowrap;
+.class-tab{
+ display:flex;
+ width:100%;
+ height:42px;
+ min-height:42px;
+ flex:0 0 42px;
+ align-items:center;
+ justify-content:center;
+ text-decoration:none;
+ text-align:center;
+ background:#fff;
+ color:#173f35;
+ padding:4px 6px;
+ margin:0;
+ border:0;
+ border-right:3px solid #c79d32;
+ transition:background .18s,color .18s;
 }
 
-/* Original lecture colour classes */
-.lecture-one { background: linear-gradient(135deg,#246da6,#154a79); }
-.lecture-two { background: linear-gradient(135deg,#8050aa,#57317d); }
-.lecture-three { background: linear-gradient(135deg,#c35459,#8b2937); }
-.lecture-four { background: linear-gradient(135deg,#267a72,#18564f); }
-.lecture-five { background: linear-gradient(135deg,#a56b22,#765018); }
-.lecture-six { background: linear-gradient(135deg,#3d6fa8,#274b76); }
-.lecture-seven { background: linear-gradient(135deg,#8a4f9f,#5e326f); }
-.lecture-eight { background: linear-gradient(135deg,#b94e55,#803039); }
-.lecture-nine { background: linear-gradient(135deg,#2e806d,#1c594c); }
-.lecture-ten { background: linear-gradient(135deg,#b0772b,#7c531c); }
-.lecture-eleven { background: linear-gradient(135deg,#356fa0,#244c72); }
-.lecture-twelve { background: linear-gradient(135deg,#7653a3,#4f3575); }
-.lecture-thirteen { background: linear-gradient(135deg,#b34f56,#7c3038); }
-.lecture-fourteen { background: linear-gradient(135deg,#27786c,#18554d); }
-.lecture-fifteen { background: linear-gradient(135deg,#a36b25,#704a1b); }
-.lecture-sixteen { background: linear-gradient(135deg,#3b6fa4,#274a70); }
-.lecture-seventeen { background: linear-gradient(135deg,#8150a1,#583471); }
-.lecture-eighteen { background: linear-gradient(135deg,#b64e58,#7f303a); }
-.lecture-nineteen { background: linear-gradient(135deg,#2c7a6a,#1b554a); }
-.lecture-twenty { background: linear-gradient(135deg,#aa7428,#754e1b); }
-.lecture-twenty-one { background: linear-gradient(135deg,#326c9c,#244969); }
-.lecture-twenty-two { background: linear-gradient(135deg,#7950a0,#53336f); }
-.lecture-twenty-three { background: linear-gradient(135deg,#ad4c55,#773039); }
-.lecture-twenty-four { background: linear-gradient(135deg,#287569,#194f47); }
-.lecture-twenty-five { background: linear-gradient(135deg,#a36c27,#704a1b); }
-.lecture-twenty-six { background: linear-gradient(135deg,#386d9e,#274866); }
-.lecture-twenty-seven { background: linear-gradient(135deg,#7e4e9c,#55316a); }
-.lecture-twenty-eight { background: linear-gradient(135deg,#b14e56,#78303a); }
-.lecture-twenty-nine { background: linear-gradient(135deg,#2b7869,#1a5148); }
-.lecture-thirty { background: linear-gradient(135deg,#a87329,#744d1b); }
-.lecture-thirty-one { background: linear-gradient(135deg,#326d9d,#244a6b); }
-.lecture-thirty-two { background: linear-gradient(135deg,#7950a0,#52326e); }
-.lecture-thirty-three { background: linear-gradient(135deg,#b04d55,#783039); }
-.lecture-thirty-four { background: linear-gradient(135deg,#2a7769,#1a5148); }
-.lecture-thirty-five { background: linear-gradient(135deg,#a16b26,#70491a); }
-.lecture-thirty-six { background: linear-gradient(135deg,#376e9f,#264866); }
-.lecture-thirty-seven { background: linear-gradient(135deg,#7c4d9b,#53316a); }
-.lecture-thirty-eight { background: linear-gradient(135deg,#ae4c55,#773039); }
-.lecture-thirty-nine { background: linear-gradient(135deg,#2b7868,#1b5148); }
-.lecture-forty { background: linear-gradient(135deg,#a87329,#744d1b); }
-
-.academy-strip {
-    margin-top: 40px;
-    padding: 23px 20px;
-    text-align: center;
-    border-top: 1px solid rgba(197,155,53,.45);
-    border-bottom: 1px solid rgba(197,155,53,.45);
-    background: rgba(255,255,255,.55);
-    backdrop-filter: blur(5px);
+.class-tab:hover{
+ background:#f5f0e4;
 }
 
-.academy-strip strong {
-    color: var(--green-dark);
-    font-size: 1rem;
-    letter-spacing: 1px;
+.class-tab.active{
+ background:#23834a;
+ border-right-color:#14552f;
+ color:#fff;
 }
 
-.academy-strip span {
-    display: block;
-    margin-top: 6px;
-    font-family: Arial, sans-serif;
-    color: #65736f;
-    font-size: .78rem;
+.class-name{
+ display:block;
+ font-family:Arial,sans-serif;
+ font-weight:bold;
+ font-size:.9rem;
+ line-height:1.2;
+ white-space:nowrap;
 }
 
-/* Back button centred exactly 15px above the footer */
-.back-button-wrap {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 0 0 15px;
-    padding: 0 12px;
+.class-tab.active .class-name{
+ color:#f4d77b;
 }
 
-#previousPageButton {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 11px 25px;
-    border: 2px solid var(--gold);
-    border-radius: 30px;
-    background: linear-gradient(135deg, var(--green-dark), var(--green));
-    color: white;
-    font-family: Arial, sans-serif;
-    font-size: .9rem;
-    font-weight: bold;
-    letter-spacing: .4px;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(18,60,52,.2);
-    transition: transform .18s ease, box-shadow .18s ease;
+.lecture-status{
+ display:flex;
+ width:100%;
+ min-height:42px;
+ align-items:center;
+ justify-content:center;
+ padding:6px;
+ background:#fff;
+ color:#52635c;
+ border-right:3px solid #c79d32;
+ font:.72rem/1.5 Arial,sans-serif;
+ text-align:center;
 }
 
-#previousPageButton:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 7px 16px rgba(18,60,52,.25);
+/* =====================================================
+   NAVIGATION REVEAL HANDLE
+   ===================================================== */
+
+.nav-handle{
+ position:fixed;
+ left:0;
+ top:75px;
+ width:34px;
+ min-height:108px;
+ z-index:960;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ background:linear-gradient(135deg,#123c34,#285c4d);
+ color:#f4d77b;
+ border:1px solid #c79d32;
+ border-left:0;
+ border-radius:0 12px 12px 0;
+ box-shadow:0 5px 16px rgba(0,0,0,.18);
+ cursor:pointer;
+ opacity:0;
+ pointer-events:none;
+ transition:opacity .22s ease;
 }
 
-#previousPageButton:focus-visible {
-    outline: 3px solid var(--blue);
-    outline-offset: 3px;
+.nav-handle.visible{
+ opacity:1;
+ pointer-events:auto;
 }
 
-footer {
-    margin-top: 0;
-    padding: 25px 15px;
-    text-align: center;
-    color: #dce9e4;
-    background: var(--green-dark);
-    border-top: 4px solid var(--gold);
+.nav-handle span{
+ font:700 .62rem/1 Arial,sans-serif;
+ writing-mode:vertical-rl;
+ transform:rotate(180deg);
+ letter-spacing:.4px;
 }
 
-.footer-name {
-    font-size: 1.05rem;
-    letter-spacing: 2px;
-    font-weight: bold;
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+.site-footer{
+ position:relative;
+ left:-250px;
+ width:calc(100% + 265px);
+ max-width:none;
+ background:#123c34;
+ color:#fff;
+ text-align:center;
+ padding:14px 15px;
+ border-top:4px solid #c79d32;
 }
 
-.footer-motto {
-    margin-top: 7px;
-    color: var(--gold-light);
-    font-style: italic;
-    font-size: .85rem;
+.site-footer strong{
+ color:#f4d77b;
 }
 
-.copyright {
-    margin-top: 12px;
-    font-family: Arial, sans-serif;
-    font-size: .7rem;
-    opacity: .65;
+.previous-page-tab{
+ display:inline-block;
+ margin-top:5px;
+ padding:2px 10px;
+ border:1px solid rgba(244,215,123,.35);
+ border-radius:7px;
+ background:rgba(255,255,255,.06);
+ color:rgba(255,255,255,.72);
+ font:400 .78rem/1.6 Arial,sans-serif;
+ cursor:pointer;
+ transition:background .2s,color .2s,border-color .2s;
 }
 
-@media (max-width: 800px) {
-    .lecture-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-rows: repeat(20, 44px);
-        grid-auto-flow: column;
-        gap: 1px;
-    }
-
-    .lecture-card {
-        height: 44px;
-        padding: 4px 6px;
-        gap: 6px;
-    }
-
-    .lecture-title {
-        font-size: .73rem;
-    }
-
-    .lecture-caption {
-        display: none;
-    }
+.previous-page-tab:hover,
+.previous-page-tab:focus-visible{
+ background:rgba(255,255,255,.12);
+ color:#f4d77b;
+ border-color:rgba(244,215,123,.55);
+ outline:none;
 }
 
-@media (max-width: 520px) {
-    header {
-        padding: 30px 15px 27px;
-    }
+.level1-layout.nav-expanded .site-footer{
+ left:0;
+ width:calc(100% + 15px);
+}
 
-    .logo {
-        width: min(145px, 62vw);
-        margin-bottom: 13px;
-    }
+/* =====================================================
+   CONTENT OVERFLOW PROTECTION
+   ===================================================== */
 
-    .logo img {
-        max-height: 96px;
-    }
+.level1-content p,
+.level1-content li,
+.level1-content h1,
+.level1-content h2,
+.level1-content h3,
+.level1-content h4,
+.highlight-box,
+.section-title{
+ min-width:0;
+ max-width:100%;
+ overflow-wrap:anywhere;
+ word-break:normal;
+ box-sizing:border-box;
+}
 
-    .academy-name {
-        letter-spacing: 1.5px;
-    }
+img{
+ max-width:100%;
+ height:auto;
+}
 
-    .academy-subtitle {
-        letter-spacing: 1.5px;
-        font-size: .62rem;
-    }
+.screen-frame{
+ position:fixed;
+ inset:0;
+ z-index:2000;
+ border:3px solid #c79d32;
+ pointer-events:none;
+ box-sizing:border-box;
+}
 
-    .motto {
-        font-size: .9rem;
-    }
+/* =====================================================
+   IAE TEMPLATE DARK MODE
+   Automatically activated by device system setting.
+   ===================================================== */
 
-    main {
-        width: 96%;
-        margin: 30px auto;
-    }
+:root[data-theme="dark"]{
+ --theme-paper:#111A15;
+ --theme-surface:#293A2E;
+ --theme-background:#111A15;
+ --theme-text:#F0F6F1;
+ --theme-muted:#CEDBD1;
+ --theme-border:#536B59;
+ --theme-accent:#B6EFC0;
+}
 
-    .lecture-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-rows: repeat(20, 40px);
-        grid-auto-flow: column;
-        gap: 1px;
-    }
+:root[data-theme="dark"] body{
+ background:var(--theme-background);
+ color:var(--theme-text);
+}
 
-    .lecture-card {
-        height: 40px;
-        padding: 3px 5px;
-        gap: 5px;
-        border-radius: 5px;
-    }
+:root[data-theme="dark"] .level1-content{
+ background:var(--theme-paper);
+ color:var(--theme-text);
+ border-color:var(--theme-border);
+ box-shadow:0 8px 25px rgba(0,0,0,.35);
+}
 
-    .lecture-number {
-        width: 24px;
-        height: 24px;
-        min-width: 24px;
-        font-size: .62rem;
-    }
+:root[data-theme="dark"] .section-title{
+ color:#B6EFC0;
+}
 
-    .lecture-title {
-        font-size: .67rem;
-    }
+:root[data-theme="dark"] .highlight-box{
+ background:#26372D;
+ color:#E5ECE7;
+ border-right-color:#B6EFC0;
+}
 
-    #previousPageButton {
-        padding: 10px 21px;
-        font-size: .84rem;
-    }
+:root[data-theme="dark"] .class-tab,
+:root[data-theme="dark"] .lecture-status{
+ background:#293A2E;
+ color:#F0F6F1;
+ border-color:#536B59;
+}
+
+:root[data-theme="dark"] .class-tab:hover{
+ background:#344B3A;
+}
+
+:root[data-theme="dark"] .class-tab.active{
+ background:#24543A;
+ border-right-color:#B6EFC0;
+ color:#FFFFFF;
+}
+
+:root[data-theme="dark"] .class-tab.active .class-name{
+ color:#F2D58A;
+}
+
+:root[data-theme="dark"] .class-heading{
+ background:linear-gradient(135deg,#172B20,#304438);
+ color:#F2D58A;
+}
+
+:root[data-theme="dark"] .nav-handle{
+ background:#173e34;
+ border-color:#536B59;
+}
+
+:root[data-theme="dark"] .site-footer{
+ background:#172B20;
+ border-top-color:#536B59;
+}
+
+:root[data-theme="dark"] .previous-page-tab{
+ color:#E5ECE7;
+ border-color:#536B59;
+}
+
+:root[data-theme="dark"] .previous-page-tab:hover{
+ color:#F2D58A;
+ background:#293A2E;
+}
+
+/* =====================================================
+   REFERENCE HEADER RESPONSIVE GEOMETRY
+   ===================================================== */
+
+@media(max-width:760px){
+
+ .academy-global-header-inner{
+  min-height:68px;
+  padding:8px 10px;
+  gap:18px;
+ }
+
+ .academy-global-brand{
+  width:190px;
+  transform:scaleX(.68);
+  transform-origin:left center;
+  flex:0 1 auto;
+ }
+
+ .academy-global-brand h1{
+  font-size:16px;
+  white-space:nowrap;
+ }
+
+ .academy-global-subtitle{
+  font-size:10px;
+  white-space:nowrap;
+ }
+
+ .academy-global-logo{
+  transform:translateX(-30px);
+ }
+
+ .academy-global-logo::before{
+  width:48px;
+  height:48px;
+ }
+}
+
+/* =====================================================
+   MOBILE PAGE LAYOUT
+   ===================================================== */
+
+@media(max-width:700px){
+
+ .level1-layout{
+  padding:12px 6px 0;
+ }
+
+ .level1-content{
+  padding:20px 13px;
+  border-radius:15px;
+ }
+
+ .class-navigation{
+  left:6px;
+  top:68px;
+  bottom:8px;
+  width:105px;
+  max-height:calc(100dvh - 86px);
+ }
+
+ .nav-handle{
+  top:67px;
+  width:30px;
+  min-height:92px;
+ }
+
+ .class-heading{
+  font-size:.65rem;
+  padding:7px 3px;
+ }
+
+ .class-tab{
+  height:42px;
+  min-height:42px;
+  flex-basis:42px;
+  padding:4px 3px;
+  border-right-width:3px;
+ }
+
+ .class-name{
+  font-size:.62rem;
+  line-height:1.4;
+ }
+
+ .lecture-status{
+  font-size:.58rem;
+  padding:5px 2px;
+ }
+
+ .introduction p{
+  font-size:clamp(.86rem,3.7vw,1rem);
+ }
+
+ .section-title{
+  font-size:1.35rem;
+ }
+
+ .site-footer{
+  left:-6px;
+  width:calc(100% + 27px);
+ }
+
+ .level1-layout.nav-expanded .site-footer{
+  left:0;
+  width:calc(100% + 21px);
+ }
+}
+
+@media(max-width:360px){
+
+ .academy-global-header-inner{
+  padding-left:7px;
+  padding-right:7px;
+  gap:18px;
+ }
+
+ .academy-global-brand{
+  width:190px;
+ }
+
+ .academy-global-brand h1{
+  font-size:16px;
+ }
+
+ .academy-global-subtitle{
+  font-size:10px;
+ }
 }
 </style>
 </head>
 
 <body>
 
-<div class="top-bar"></div>
+<header class="academy-global-header">
+ <div class="academy-global-header-inner">
 
-<header>
-    <div class="logo">
-        <img
-            src="../IAE-Logo-Transparent.png"
-            alt="Imperial Academy of Education Logo"
-        >
-    </div>
+  <div class="academy-global-brand">
 
-    <h1 class="academy-name">Imperial Academy of Education</h1>
+   <h1>Imperial Academy of Education</h1>
 
-    <div class="academy-subtitle">Academy of Education</div>
+   <div class="academy-global-subtitle">
+    Interactive Academy Learning System
+   </div>
 
-    <div class="motto">
-        Learn with Purpose • Lead with Knowledge
-    </div>
+  </div>
+
+  <div
+   class="academy-global-logo"
+   role="img"
+   aria-label="Imperial Academy logo"
+  ></div>
+
+ </div>
 </header>
 
-<main>
-    <section class="welcome">
-        <div class="subject-label">Chemistry</div>
+<div class="page-container" id="pageContainer">
 
-        <h2>Chemistry Lecture Series</h2>
+ <div class="level1-layout">
 
-        <p>
-            Structured lectures for academic learning, practice and mastery.
-        </p>
+  <div class="reading-container">
+
+   <main class="level1-content" id="level1-main-page">
+
+    <section class="introduction">
+
+     <h3 class="section-title">
+      🧪 کیمیا — Chemistry
+     </h3>
+
+     <p>
+      کیمیا سائنس کی وہ بنیادی شاخ ہے جس میں مادّے کی ساخت، ترکیب، خصوصیات اور اس میں ہونے والی تبدیلیوں کا مطالعہ کیا جاتا ہے۔ یہ مضمون ہمیں سمجھاتا ہے کہ مختلف مادّے کن اجزا سے بنتے ہیں، ان کے خواص کیا ہیں اور وہ ایک دوسرے کے ساتھ تعامل کرکے کس طرح نئی صورتیں اختیار کرتے ہیں۔
+     </p>
+
+     <p>
+      فرسٹ ایئر کیمسٹری میں آپ مادّے کی بنیادی ساخت، ایٹم، سالمات، عناصر، مرکبات، کیمیائی بندش، کیمیائی تعاملات، گیسوں، مائعات، ٹھوس مادّوں اور دیگر بنیادی تصورات کا مطالعہ کریں گے۔ ہر تصور کو سائنسی اصولوں، وضاحتوں، مساوات، مثالوں اور مسائل کے ذریعے سمجھنے کی کوشش کریں گے۔
+     </p>
+
+     <h3 class="section-title">
+      📘 اپنے لیکچرز کا انتخاب کریں
+     </h3>
+
+     <p>
+      اس صفحے کے بائیں جانب موجود Lectures نیویگیشن سے اپنا مطلوبہ لیکچر منتخب کریں۔ ہر لیکچر میں متعلقہ موضوع کا مطالعہ، بنیادی تصورات، وضاحتیں، مثالیں اور مشقیں فراہم کی جائیں گی۔
+     </p>
+
+     <div class="highlight-box">
+      <strong>مطالعے کا طریقہ:</strong>
+      <ul>
+       <li>ہر تصور کو سمجھ کر پڑھیں، صرف یاد نہ کریں۔</li>
+       <li>کیمیائی اصطلاحات اور ان کے سائنسی مفہوم کو سمجھیں۔</li>
+       <li>کیمیائی مساوات اور فارمولوں کی مشق کریں۔</li>
+       <li>عددی مسائل اور حسابی مراحل خود حل کریں۔</li>
+       <li>اپنے جوابات، اکائیوں اور مساوات کی درستگی ضرور جانچیں۔</li>
+      </ul>
+     </div>
+
+     <h3 class="section-title">
+      🎯 ہمارا مقصد
+     </h3>
+
+     <p>
+      ہمارا مقصد آپ میں سائنسی سوچ، منطقی استدلال، مسئلہ حل کرنے کی صلاحیت اور کیمیا کے اصولوں کو روزمرہ زندگی اور عملی دنیا میں سمجھنے کی قابلیت پیدا کرنا ہے۔
+     </p>
+
+     <div class="highlight-box center">
+      <strong>
+       کیمیا کو سمجھیں، سوال کریں، تجربہ کریں اور علم کو اپنی قوت بنائیں۔
+      </strong>
+     </div>
+
     </section>
 
-    <nav class="lecture-grid" aria-label="Chemistry Lecture Series">
+   </main>
+  </div>
 
-        <a href="Chemione/" class="lecture-card lecture-one">
-            <div class="lecture-number">01</div>
-            <div class="lecture-title">Chemistry Lecture One</div>
-            <div class="lecture-caption">Begin the Chemistry journey</div>
-        </a>
+  <aside
+   class="class-navigation"
+   id="classNavigation"
+   aria-label="Chemistry lectures and functional navigation"
+  >
 
-        <a href="Chemitwo/" class="lecture-card lecture-two">
-            <div class="lecture-number">02</div>
-            <div class="lecture-title">Chemistry Lecture Two</div>
-            <div class="lecture-caption">Continue your learning</div>
-        </a>
+   <div class="class-heading">
+    Lectures
+   </div>
 
-        <a href="Chemithree/" class="lecture-card lecture-three">
-            <div class="lecture-number">03</div>
-            <div class="lecture-title">Chemistry Lecture Three</div>
-            <div class="lecture-caption">Advance toward mastery</div>
-        </a>
+   <nav class="class-tabs subject-tabs" id="classTabs">
 
-        <a href="Chemi04/" class="lecture-card lecture-four">
-            <div class="lecture-number">04</div>
-            <div class="lecture-title">Chemistry Lecture Four</div>
-            <div class="lecture-caption">Build deeper understanding</div>
-        </a>
+    <!-- Dynamic Chemi01, Chemi02, Chemi03... links are inserted here. -->
 
-        <a href="Chemi05/" class="lecture-card lecture-five">
-            <div class="lecture-number">05</div>
-            <div class="lecture-title">Chemistry Lecture Five</div>
-            <div class="lecture-caption">Expand your knowledge</div>
-        </a>
-
-        <a href="Chemi06/" class="lecture-card lecture-six">
-            <div class="lecture-number">06</div>
-            <div class="lecture-title">Chemistry Lecture Six</div>
-            <div class="lecture-caption">Strengthen your concepts</div>
-        </a>
-
-        <a href="Chemi07/" class="lecture-card lecture-seven">
-            <div class="lecture-number">07</div>
-            <div class="lecture-title">Chemistry Lecture Seven</div>
-            <div class="lecture-caption">Develop deeper mastery</div>
-        </a>
-
-        <a href="Chemi08/" class="lecture-card lecture-eight">
-            <div class="lecture-number">08</div>
-            <div class="lecture-title">Chemistry Lecture Eight</div>
-            <div class="lecture-caption">Connect ideas and concepts</div>
-        </a>
-
-        <a href="Chemi09/" class="lecture-card lecture-nine">
-            <div class="lecture-number">09</div>
-            <div class="lecture-title">Chemistry Lecture Nine</div>
-            <div class="lecture-caption">Strengthen your understanding</div>
-        </a>
-
-        <a href="Chemi10/" class="lecture-card lecture-ten">
-            <div class="lecture-number">10</div>
-            <div class="lecture-title">Chemistry Lecture Ten</div>
-            <div class="lecture-caption">Move toward excellence</div>
-        </a>
-
-        <a href="Chemi11/" class="lecture-card lecture-eleven">
-            <div class="lecture-number">11</div>
-            <div class="lecture-title">Chemistry Lecture Eleven</div>
-            <div class="lecture-caption">Advance your learning</div>
-        </a>
-
-        <a href="Chemi12/" class="lecture-card lecture-twelve">
-            <div class="lecture-number">12</div>
-            <div class="lecture-title">Chemistry Lecture Twelve</div>
-            <div class="lecture-caption">Master essential concepts</div>
-        </a>
-
-        <a href="Chemi13/" class="lecture-card lecture-thirteen">
-            <div class="lecture-number">13</div>
-            <div class="lecture-title">Chemistry Lecture Thirteen</div>
-            <div class="lecture-caption">Deepen your academic skills</div>
-        </a>
-
-        <a href="Chemi14/" class="lecture-card lecture-fourteen">
-            <div class="lecture-number">14</div>
-            <div class="lecture-title">Chemistry Lecture Fourteen</div>
-            <div class="lecture-caption">Build stronger foundations</div>
-        </a>
-
-        <a href="Chemi15/" class="lecture-card lecture-fifteen">
-            <div class="lecture-number">15</div>
-            <div class="lecture-title">Chemistry Lecture Fifteen</div>
-            <div class="lecture-caption">Develop conceptual mastery</div>
-        </a>
-
-        <a href="Chemi16/" class="lecture-card lecture-sixteen">
-            <div class="lecture-number">16</div>
-            <div class="lecture-title">Chemistry Lecture Sixteen</div>
-            <div class="lecture-caption">Continue toward excellence</div>
-        </a>
-
-        <a href="Chemi17/" class="lecture-card lecture-seventeen">
-            <div class="lecture-number">17</div>
-            <div class="lecture-title">Chemistry Lecture Seventeen</div>
-            <div class="lecture-caption">Strengthen your knowledge</div>
-        </a>
-
-        <a href="Chemi18/" class="lecture-card lecture-eighteen">
-            <div class="lecture-number">18</div>
-            <div class="lecture-title">Chemistry Lecture Eighteen</div>
-            <div class="lecture-caption">Advance your concepts</div>
-        </a>
-
-        <a href="Chemi19/" class="lecture-card lecture-nineteen">
-            <div class="lecture-number">19</div>
-            <div class="lecture-title">Chemistry Lecture Nineteen</div>
-            <div class="lecture-caption">Prepare for higher learning</div>
-        </a>
-
-        <a href="Chemi20/" class="lecture-card lecture-twenty">
-            <div class="lecture-number">20</div>
-            <div class="lecture-title">Chemistry Lecture Twenty</div>
-            <div class="lecture-caption">Reach the next level</div>
-        </a>
-
-        <a href="Chemi21/" class="lecture-card lecture-twenty-one">
-            <div class="lecture-number">21</div>
-            <div class="lecture-title">Chemistry Lecture Twenty-One</div>
-            <div class="lecture-caption">Expand conceptual mastery</div>
-        </a>
-
-        <a href="Chemi22/" class="lecture-card lecture-twenty-two">
-            <div class="lecture-number">22</div>
-            <div class="lecture-title">Chemistry Lecture Twenty-Two</div>
-            <div class="lecture-caption">Strengthen academic understanding</div>
-        </a>
-
-        <a href="Chemi23/" class="lecture-card lecture-twenty-three">
-            <div class="lecture-number">23</div>
-            <div class="lecture-title">Chemistry Lecture Twenty-Three</div>
-            <div class="lecture-caption">Connect knowledge and practice</div>
-        </a>
-
-        <a href="Chemi24/" class="lecture-card lecture-twenty-four">
-            <div class="lecture-number">24</div>
-            <div class="lecture-title">Chemistry Lecture Twenty-Four</div>
-            <div class="lecture-caption">Advance toward mastery</div>
-        </a>
-
-        <a href="Chemi25/" class="lecture-card lecture-twenty-five">
-            <div class="lecture-number">25</div>
-            <div class="lecture-title">Chemistry Lecture Twenty-Five</div>
-            <div class="lecture-caption">Deepen your understanding</div>
-        </a>
-
-        <a href="Chemi26/" class="lecture-card lecture-twenty-six">
-            <div class="lecture-number">26</div>
-            <div class="lecture-title">Chemistry Lecture Twenty-Six</div>
-            <div class="lecture-caption">Build advanced knowledge</div>
-        </a>
-
-        <a href="Chemi27/" class="lecture-card lecture-twenty-seven">
-            <div class="lecture-number">27</div>
-            <div class="lecture-title">Chemistry Lecture Twenty-Seven</div>
-            <div class="lecture-caption">Strengthen your mastery</div>
-        </a>
-
-        <a href="Chemi28/" class="lecture-card lecture-twenty-eight">
-            <div class="lecture-number">28</div>
-            <div class="lecture-title">Chemistry Lecture Twenty-Eight</div>
-            <div class="lecture-caption">Develop academic excellence</div>
-        </a>
-
-        <a href="Chemi29/" class="lecture-card lecture-twenty-nine">
-            <div class="lecture-number">29</div>
-            <div class="lecture-title">Chemistry Lecture Twenty-Nine</div>
-            <div class="lecture-caption">Prepare for mastery</div>
-        </a>
-
-        <a href="Chemi30/" class="lecture-card lecture-thirty">
-            <div class="lecture-number">30</div>
-            <div class="lecture-title">Chemistry Lecture Thirty</div>
-            <div class="lecture-caption">Reach advanced understanding</div>
-        </a>
-
-        <a href="Chemi31/" class="lecture-card lecture-thirty-one">
-            <div class="lecture-number">31</div>
-            <div class="lecture-title">Chemistry Lecture Thirty-One</div>
-            <div class="lecture-caption">Extend your knowledge</div>
-        </a>
-
-        <a href="Chemi32/" class="lecture-card lecture-thirty-two">
-            <div class="lecture-number">32</div>
-            <div class="lecture-title">Chemistry Lecture Thirty-Two</div>
-            <div class="lecture-caption">Strengthen advanced concepts</div>
-        </a>
-
-        <a href="Chemi33/" class="lecture-card lecture-thirty-three">
-            <div class="lecture-number">33</div>
-            <div class="lecture-title">Chemistry Lecture Thirty-Three</div>
-            <div class="lecture-caption">Continue toward mastery</div>
-        </a>
-
-        <a href="Chemi34/" class="lecture-card lecture-thirty-four">
-            <div class="lecture-number">34</div>
-            <div class="lecture-title">Chemistry Lecture Thirty-Four</div>
-            <div class="lecture-caption">Apply your understanding</div>
-        </a>
-
-        <a href="Chemi35/" class="lecture-card lecture-thirty-five">
-            <div class="lecture-number">35</div>
-            <div class="lecture-title">Chemistry Lecture Thirty-Five</div>
-            <div class="lecture-caption">Build complete mastery</div>
-        </a>
-
-        <a href="Chemi36/" class="lecture-card lecture-thirty-six">
-            <div class="lecture-number">36</div>
-            <div class="lecture-title">Chemistry Lecture Thirty-Six</div>
-            <div class="lecture-caption">Advance toward excellence</div>
-        </a>
-
-        <a href="Chemi37/" class="lecture-card lecture-thirty-seven">
-            <div class="lecture-number">37</div>
-            <div class="lecture-title">Chemistry Lecture Thirty-Seven</div>
-            <div class="lecture-caption">Refine your knowledge</div>
-        </a>
-
-        <a href="Chemi38/" class="lecture-card lecture-thirty-eight">
-            <div class="lecture-number">38</div>
-            <div class="lecture-title">Chemistry Lecture Thirty-Eight</div>
-            <div class="lecture-caption">Strengthen final concepts</div>
-        </a>
-
-        <a href="Chemi39/" class="lecture-card lecture-thirty-nine">
-            <div class="lecture-number">39</div>
-            <div class="lecture-title">Chemistry Lecture Thirty-Nine</div>
-            <div class="lecture-caption">Prepare for completion</div>
-        </a>
-
-        <a href="Chemi40/" class="lecture-card lecture-forty">
-            <div class="lecture-number">40</div>
-            <div class="lecture-title">Chemistry Lecture Forty</div>
-            <div class="lecture-caption">Complete the Chemistry journey</div>
-        </a>
-
-    </nav>
-
-    <div class="academy-strip">
-        <strong>IMPERIAL ACADEMY OF EDUCATION</strong>
-        <span>
-            Knowledge organized for understanding, practice and excellence.
-        </span>
+    <div class="lecture-status" id="lectureStatus" aria-live="polite">
+     Loading lectures...
     </div>
-</main>
 
-<!-- Back button centered 15px above the footer -->
-<div class="back-button-wrap">
-    <button type="button" id="previousPageButton">
-        &#8592; Back to Class Index
-    </button>
+    <a href="Dictionary/index.html" class="class-tab utility-tab">
+     <span class="class-name">Dictionary</span>
+    </a>
+
+    <a href="Revision/index.html" class="class-tab utility-tab">
+     <span class="class-name">Revision</span>
+    </a>
+
+    <a href="Strategies/index.html" class="class-tab utility-tab">
+     <span class="class-name">Strategies</span>
+    </a>
+
+    <a href="Practical/index.html" class="class-tab utility-tab">
+     <span class="class-name">Practical</span>
+    </a>
+
+    <a href="Readiness/index.html" class="class-tab utility-tab">
+     <span class="class-name">Readiness</span>
+    </a>
+
+    <a href="Search/index.html" class="class-tab utility-tab">
+     <span class="class-name">Search</span>
+    </a>
+
+    <a href="Exam/index.html" class="class-tab utility-tab">
+     <span class="class-name">Exam</span>
+    </a>
+
+    <a href="HTC/index.html" class="class-tab utility-tab">
+     <span class="class-name">HTC</span>
+    </a>
+
+   </nav>
+  </aside>
+
+  <footer class="site-footer">
+
+   <strong>
+    Imperial Academy of Education
+   </strong>
+
+   <br>
+
+   <button
+    class="previous-page-tab"
+    id="previousPageButton"
+    type="button"
+    aria-label="Go to previous page"
+   >
+    ‹ Previous Page
+   </button>
+
+  </footer>
+
+ </div>
 </div>
 
-<footer>
-    <div class="footer-name">IMPERIAL ACADEMY OF EDUCATION</div>
-    <div class="footer-motto">
-        Learn with Purpose • Lead with Knowledge
-    </div>
-    <div class="copyright">Chemistry Academic Portal</div>
-</footer>
+<button
+ class="nav-handle"
+ id="navHandle"
+ type="button"
+ aria-label="Show Chemistry lectures navigation"
+ aria-controls="classNavigation"
+ aria-expanded="true"
+>
+ <span>Lectures</span>
+</button>
 
-<script>
-(function () {
-    document.getElementById('previousPageButton').addEventListener('click', function () {
-        window.location.assign('../index.html');
+<script id="iae-chemistry-index">
+
+(function(){
+
+ 'use strict';
+
+ const nav=document.getElementById('classNavigation');
+ const content=document.getElementById('level1-main-page');
+ const layout=document.querySelector('.level1-layout');
+ const handle=document.getElementById('navHandle');
+ const header=document.querySelector('.academy-global-header');
+ const pageContainer=document.getElementById('pageContainer');
+ const previousButton=document.getElementById('previousPageButton');
+ const classTabs=document.getElementById('classTabs');
+ const lectureStatus=document.getElementById('lectureStatus');
+
+ if(
+  !nav||
+  !content||
+  !layout||
+  !handle||
+  !pageContainer||
+  !classTabs
+ ){
+  return;
+ }
+
+ /* Fixed shell positioning. */
+
+ function syncFixedShell(){
+
+  const headerHeight=header
+   ?header.getBoundingClientRect().height
+   :0;
+
+  pageContainer.style.top=headerHeight+'px';
+  nav.style.top=headerHeight+'px';
+
+  nav.style.maxHeight=
+   'calc(100dvh - '+(headerHeight+24)+'px)';
+
+  handle.style.top=(headerHeight-1)+'px';
+ }
+
+ syncFixedShell();
+
+ window.addEventListener(
+  'resize',
+  syncFixedShell,
+  {passive:true}
+ );
+
+ if(window.visualViewport){
+
+  window.visualViewport.addEventListener(
+   'resize',
+   syncFixedShell,
+   {passive:true}
+  );
+ }
+
+ /* Mark current page navigation link. */
+
+ function markActiveTab(){
+
+  classTabs.querySelectorAll('.class-tab').forEach(function(tab){
+
+   tab.classList.remove('active');
+
+   if(tab.tagName!=='A'||!tab.href){
+    return;
+   }
+
+   try{
+
+    const target=new URL(tab.href,location.href);
+
+    if(target.pathname===location.pathname){
+     tab.classList.add('active');
+    }
+
+   }catch(error){
+    /* Ignore invalid URLs. */
+   }
+  });
+ }
+
+ /* Dynamically discover Chemistry lecture folders from GitHub. */
+
+ async function loadChemistryLectures(){
+
+  const apiURL=
+   'https://api.github.com/repos/nooribabajan/IAE/contents/First-Year/Chemistry';
+
+  try{
+
+   const response=await fetch(apiURL,{
+    headers:{
+     Accept:'application/vnd.github+json'
+    },
+    cache:'no-store'
+   });
+
+   if(!response.ok){
+    throw new Error('GitHub API response: '+response.status);
+   }
+
+   const items=await response.json();
+
+   if(!Array.isArray(items)){
+    throw new Error('Invalid folder listing.');
+   }
+
+   const lectures=items
+    .filter(function(item){
+
+     return(
+      item.type==='dir'&&
+      /^Chemi\d+$/i.test(item.name)
+     );
+
+    })
+    .sort(function(a,b){
+
+     const numberA=parseInt(a.name.match(/\d+/)[0],10);
+     const numberB=parseInt(b.name.match(/\d+/)[0],10);
+
+     return numberA-numberB;
     });
 
-    if (typeof collectText === 'function') {
-        collectText();
+   if(lectureStatus){
+    lectureStatus.remove();
+   }
+
+   if(lectures.length===0){
+
+    showLectureMessage('No lectures found.');
+    return;
+   }
+
+   const fragment=document.createDocumentFragment();
+
+   lectures.forEach(function(lecture){
+
+    const link=document.createElement('a');
+
+    link.className='class-tab';
+    link.href='./'+encodeURIComponent(lecture.name)+'/index.html';
+
+    const label=document.createElement('span');
+
+    label.className='class-name';
+    label.textContent=lecture.name;
+
+    link.appendChild(label);
+    fragment.appendChild(link);
+   });
+
+   const firstUtilityTab=
+    classTabs.querySelector('.utility-tab');
+
+   classTabs.insertBefore(fragment,firstUtilityTab);
+
+   markActiveTab();
+
+  }catch(error){
+
+   console.error('Chemistry lecture loading failed:',error);
+
+   if(lectureStatus){
+    lectureStatus.remove();
+   }
+
+   showLectureMessage('Unable to load lectures.');
+  }
+ }
+
+ function showLectureMessage(message){
+
+  const status=document.createElement('div');
+
+  status.className='lecture-status';
+  status.textContent=message;
+  status.setAttribute('role','status');
+
+  const firstUtilityTab=
+   classTabs.querySelector('.utility-tab');
+
+  classTabs.insertBefore(status,firstUtilityTab);
+ }
+
+ loadChemistryLectures();
+
+ /* Navigation visibility and interaction lock. */
+
+ let interactionLock=false;
+ let lockTimer=null;
+
+ function lockNavigationForOneSecond(){
+
+  interactionLock=true;
+
+  nav.style.pointerEvents='none';
+  handle.style.pointerEvents='none';
+
+  if(lockTimer!==null){
+   clearTimeout(lockTimer);
+  }
+
+  lockTimer=setTimeout(function(){
+
+   interactionLock=false;
+
+   nav.style.pointerEvents='';
+   handle.style.pointerEvents='';
+
+   lockTimer=null;
+
+  },1000);
+ }
+
+ function hideNavigation(){
+
+  if(interactionLock){
+   return;
+  }
+
+  nav.classList.add('nav-hidden');
+  layout.classList.add('nav-expanded');
+
+  handle.classList.add('visible');
+  handle.setAttribute('aria-expanded','false');
+ }
+
+ function showNavigation(){
+
+  if(interactionLock){
+   return;
+  }
+
+  nav.classList.remove('nav-hidden');
+  layout.classList.remove('nav-expanded');
+
+  handle.classList.remove('visible');
+  handle.setAttribute('aria-expanded','true');
+
+  lockNavigationForOneSecond();
+ }
+
+ content.addEventListener('click',hideNavigation);
+
+ layout.addEventListener(
+  'scroll',
+  hideNavigation,
+  {passive:true}
+ );
+
+ handle.addEventListener('click',function(event){
+
+  event.preventDefault();
+  event.stopPropagation();
+
+  showNavigation();
+ });
+
+ document.addEventListener('touchstart',function(event){
+
+  const touch=event.touches&&event.touches[0];
+
+  if(
+   touch&&
+   handle.classList.contains('visible')&&
+   touch.clientX<=60
+  ){
+   showNavigation();
+  }
+
+ },{passive:true});
+
+ /* Pinch zoom. */
+
+ const textSelector=
+  'h1,h2,h3,h4,p,li,blockquote,td,th,.highlight-box,.section-title';
+
+ let zoom=1;
+ let gesture=null;
+
+ const minZoom=1;
+ const maxZoom=2.5;
+
+ function collectText(){
+
+  content.querySelectorAll(textSelector).forEach(function(element){
+
+   if(!element.dataset.reflowBaseSize){
+
+    const baseSize=parseFloat(
+     getComputedStyle(element).fontSize
+    );
+
+    if(Number.isFinite(baseSize)&&baseSize>0){
+
+     element.dataset.reflowBaseSize=
+      String(baseSize);
     }
+   }
+  });
+ }
+
+ function applyZoom(value){
+
+  zoom=Math.max(
+   minZoom,
+   Math.min(maxZoom,value)
+  );
+
+  collectText();
+
+  content.querySelectorAll(textSelector).forEach(function(element){
+
+   const baseSize=parseFloat(
+    element.dataset.reflowBaseSize||''
+   );
+
+   if(Number.isFinite(baseSize)&&baseSize>0){
+
+    element.style.fontSize=
+     (baseSize*zoom)+'px';
+   }
+
+   element.style.maxWidth='100%';
+   element.style.minWidth='0';
+   element.style.overflowWrap='anywhere';
+   element.style.boxSizing='border-box';
+  });
+ }
+
+ function touchDistance(touches){
+
+  return Math.hypot(
+   touches[0].clientX-touches[1].clientX,
+   touches[0].clientY-touches[1].clientY
+  );
+ }
+
+ content.style.touchAction='pan-y';
+
+ content.addEventListener('touchstart',function(event){
+
+  if(event.touches.length!==2){
+
+   if(event.touches.length<2){
+    gesture=null;
+   }
+
+   return;
+  }
+
+  if(!event.target.closest(textSelector)){
+   gesture=null;
+   return;
+  }
+
+  gesture={
+   distance:touchDistance(event.touches),
+   zoom:zoom
+  };
+
+ },{passive:true});
+
+ content.addEventListener('touchmove',function(event){
+
+  if(
+   !gesture||
+   event.touches.length!==2||
+   !gesture.distance
+  ){
+   return;
+  }
+
+  if(event.cancelable){
+   event.preventDefault();
+  }
+
+  applyZoom(
+   gesture.zoom*
+   (touchDistance(event.touches)/gesture.distance)
+  );
+
+ },{passive:false});
+
+ function endGesture(event){
+
+  if(!event.touches||event.touches.length<2){
+   gesture=null;
+  }
+ }
+
+ content.addEventListener('touchend',endGesture,{passive:true});
+ content.addEventListener('touchcancel',endGesture,{passive:true});
+
+ /* Previous page navigation. */
+
+ if(previousButton){
+
+  previousButton.addEventListener('click',function(){
+
+   window.location.assign('../index.html');
+
+  });
+ }
+
+ collectText();
+
 })();
+
 </script>
+
+<div class="screen-frame" aria-hidden="true"></div>
 
 </body>
 </html>
