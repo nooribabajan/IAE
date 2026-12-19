@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ur" dir="rtl" data-page="first-year-physics">
 <head>
@@ -5,8 +6,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Physics | First Year | Imperial Academy of Education</title>
 
+<!-- Automatic System Dark / Light Theme -->
+<script id="iae-theme-init">
+(function(){
+  const media = window.matchMedia
+    ? window.matchMedia('(prefers-color-scheme: dark)')
+    : null;
+
+  function applySystemTheme(){
+    const theme = media && media.matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.dataset.themeSource = 'system';
+  }
+
+  applySystemTheme();
+
+  if(media){
+    if(media.addEventListener){
+      media.addEventListener('change', applySystemTheme);
+    }else if(media.addListener){
+      media.addListener(applySystemTheme);
+    }
+  }
+})();
+</script>
+
 <style>
 *{box-sizing:border-box}
+
+:root{
+  color-scheme:light;
+  --green:#173e34;
+  --green2:#285b4b;
+  --cream:#f3f0e7;
+  --paper:#fffdf8;
+  --ink:#24332f;
+  --muted:#64748b;
+  --line:#d7dedb;
+  --gold:#c9a95b;
+
+  --theme-bg:#FAFAF5;
+  --theme-surface:#FFFFFF;
+  --theme-paper:#FAFAF5;
+  --theme-text:#252B27;
+  --theme-muted:#59645D;
+  --theme-border:#D7DED9;
+  --theme-accent:#245C3A;
+
+  --iae-logo-image:url("https://raw.githubusercontent.com/nooribabajan/imperial-academy/6d105e3eafa314c47af7bf0655fb7a4cd0fe44a7/IAE-logo-final.png");
+}
 
 html{
   scroll-behavior:smooth;
@@ -19,8 +67,8 @@ body{
   width:100%;
   height:100%;
   overflow:hidden;
-  background:#f3f0e8;
-  color:#24332f;
+  background:var(--cream);
+  color:var(--ink);
   font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;
   line-height:2.15;
   overflow-wrap:anywhere;
@@ -28,55 +76,78 @@ body{
   text-size-adjust:100%;
 }
 
-.site-header{
+/* =====================================================
+   CHAPTER 9 — OFFICIAL ACADEMY HEADER
+===================================================== */
+
+.academy-global-header{
   position:fixed;
   top:0;
   left:0;
   right:0;
   z-index:1000;
-  background:linear-gradient(135deg,#123c34,#285c4d);
+  background:var(--green);
   color:#fff;
-  border-bottom:5px solid #c79d32;
+  border-bottom:4px solid #c9a95b;
 }
 
-.main-heading-strip{
-  position:relative;
-  min-height:145px;
-  padding:28px 150px 29px 20px;
+.academy-global-header-inner{
+  min-height:76px;
+  max-width:1240px;
+  margin:auto;
+  padding:10px 18px;
   display:flex;
-  flex-direction:column;
-  justify-content:center;
   align-items:center;
-}
-
-.main-heading-title{
-  color:#f4d77b;
-  font-family:Arial,sans-serif;
-  font-weight:700;
-  font-size:clamp(1.65rem,4.8vw,3rem);
-  line-height:1.3;
-  text-align:center;
+  justify-content:space-between;
+  gap:18px;
   direction:ltr;
 }
 
-.main-heading-subtitle{
-  margin-top:8px;
-  font-size:clamp(.9rem,2vw,1.15rem);
-  text-align:center;
+.academy-global-brand{
+  text-align:left;
+  order:1;
 }
 
-.main-heading-logo{
-  position:absolute;
-  right:25px;
-  top:20px;
-  width:105px;
-  max-width:18%;
-  height:auto;
+.academy-global-brand h1{
+  margin:0;
+  font-family:Arial,sans-serif;
+  font-size:22px;
+  line-height:1.3;
+  font-weight:700;
+  color:#fff;
 }
+
+.academy-global-subtitle{
+  font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;
+  font-size:12px;
+  opacity:.85;
+  margin-top:3px;
+  line-height:1.8;
+}
+
+.academy-global-logo{
+  order:2;
+  flex:0 0 auto;
+}
+
+.academy-global-logo::before{
+  content:"";
+  display:block;
+  width:58px;
+  height:58px;
+  background-image:var(--iae-logo-image);
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+}
+
+/* =====================================================
+   MAIN PAGE
+===================================================== */
 
 .page-container{
   position:fixed;
-  top:145px;
+  top:80px;
   left:3px;
   right:3px;
   bottom:3px;
@@ -123,7 +194,7 @@ body{
   max-width:100%;
   min-width:0;
   direction:rtl;
-  background:#fffdf8;
+  background:var(--paper);
   border-radius:22px;
   padding:40px;
   border:1px solid rgba(199,157,50,.35);
@@ -165,12 +236,16 @@ body{
 
 .center{text-align:center}
 
+/* =====================================================
+   LECTURE NAVIGATION
+===================================================== */
+
 .class-navigation{
   position:fixed;
   left:20px;
-  top:145px;
+  top:80px;
   bottom:12px;
-  max-height:calc(100dvh - 190px);
+  max-height:calc(100dvh - 104px);
   overflow-y:auto;
   overflow-x:hidden;
   overscroll-behavior:contain;
@@ -246,7 +321,7 @@ body{
   color:#f4d77b;
 }
 
-/* Lecture loading/error message uses the same sidebar layout. */
+/* Lecture loading/error message */
 
 .lecture-status{
   display:flex;
@@ -258,14 +333,16 @@ body{
   background:#fff;
   color:#52635c;
   border-right:3px solid #c79d32;
-  font: .72rem/1.5 Arial,sans-serif;
+  font:.72rem/1.5 Arial,sans-serif;
   text-align:center;
 }
+
+/* Navigation handle */
 
 .nav-handle{
   position:fixed;
   left:0;
-  top:144px;
+  top:79px;
   width:34px;
   min-height:108px;
   z-index:960;
@@ -297,6 +374,10 @@ body{
   transform:rotate(180deg);
   letter-spacing:.4px;
 }
+
+/* =====================================================
+   FOOTER
+===================================================== */
 
 .site-footer{
   position:relative;
@@ -340,6 +421,8 @@ body{
   width:calc(100% + 15px);
 }
 
+/* Content sizing */
+
 .level1-content p,
 .level1-content li,
 .level1-content h1,
@@ -369,26 +452,198 @@ img{
   box-sizing:border-box;
 }
 
-@media(max-width:700px){
+/* =====================================================
+   CHAPTER 9 — OFFICIAL DARK THEME
+===================================================== */
 
-  .main-heading-strip{
-    min-height:120px;
-    padding:22px 82px 27px 12px;
+:root[data-theme="dark"]{
+  color-scheme:dark;
+
+  --cream:#111A15;
+  --paper:#293A2E;
+  --ink:#F0F6F1;
+  --muted:#CEDBD1;
+  --line:#536B59;
+  --green:#B6EFC0;
+  --green2:#91DFA5;
+
+  --theme-bg:#111A15;
+  --theme-surface:#293A2E;
+  --theme-paper:#293A2E;
+  --theme-text:#F0F6F1;
+  --theme-muted:#CEDBD1;
+  --theme-border:#536B59;
+  --theme-accent:#B6EFC0;
+}
+
+/* Main page */
+
+:root[data-theme="dark"] html,
+:root[data-theme="dark"] body{
+  background:var(--theme-bg)!important;
+  color:var(--theme-text)!important;
+}
+
+:root[data-theme="dark"] .page-container,
+:root[data-theme="dark"] .level1-layout,
+:root[data-theme="dark"] .reading-container{
+  background:var(--theme-bg)!important;
+  color:var(--theme-text)!important;
+}
+
+:root[data-theme="dark"] .level1-content{
+  background:var(--theme-surface)!important;
+  color:var(--theme-text)!important;
+  border-color:var(--theme-border)!important;
+  box-shadow:0 8px 25px rgba(0,0,0,.25)!important;
+}
+
+:root[data-theme="dark"] .introduction p,
+:root[data-theme="dark"] .level1-content li{
+  color:var(--theme-text)!important;
+}
+
+:root[data-theme="dark"] .section-title{
+  color:#F2D58A!important;
+}
+
+:root[data-theme="dark"] .highlight-box{
+  background:#304438!important;
+  color:#F0F6F1!important;
+  border-color:#B6EFC0!important;
+}
+
+:root[data-theme="dark"] .highlight-box strong{
+  color:#F2D58A!important;
+}
+
+/* Academy header */
+
+:root[data-theme="dark"] .academy-global-header{
+  background:#1C3828!important;
+  border-bottom-color:#A5D17E!important;
+}
+
+:root[data-theme="dark"] .academy-global-header-inner{
+  color:#E4EEE7!important;
+}
+
+:root[data-theme="dark"] .academy-global-brand h1{
+  color:#E4EEE7!important;
+}
+
+/* Lecture navigation */
+
+:root[data-theme="dark"] .class-navigation{
+  background:var(--theme-bg)!important;
+}
+
+:root[data-theme="dark"] .class-heading{
+  background:#1C3828!important;
+  color:#F2D58A!important;
+}
+
+:root[data-theme="dark"] .class-tab,
+:root[data-theme="dark"] .lecture-status{
+  background:#293A2E!important;
+  color:#F0F6F1!important;
+  border-right-color:#536B59!important;
+}
+
+:root[data-theme="dark"] .class-tab .class-name{
+  color:#F0F6F1!important;
+}
+
+:root[data-theme="dark"] .class-tab:hover{
+  background:#304438!important;
+  color:#FFFFFF!important;
+}
+
+:root[data-theme="dark"] .class-tab.active{
+  background:#24543A!important;
+  color:#FFFFFF!important;
+  border-right-color:#91DFA5!important;
+}
+
+:root[data-theme="dark"] .class-tab.active .class-name{
+  color:#F2D58A!important;
+}
+
+/* Navigation handle */
+
+:root[data-theme="dark"] .nav-handle{
+  background:#1C3828!important;
+  color:#F2D58A!important;
+  border-color:#A5D17E!important;
+}
+
+/* Footer */
+
+:root[data-theme="dark"] .site-footer{
+  background:#1C3828!important;
+  color:#F0F6F1!important;
+  border-top-color:#A5D17E!important;
+}
+
+:root[data-theme="dark"] .site-footer strong{
+  color:#F2D58A!important;
+}
+
+:root[data-theme="dark"] .previous-page-tab{
+  background:#292B30!important;
+  color:#FFFFFF!important;
+  border:1.5px solid #D94A55!important;
+  -webkit-text-fill-color:#FFFFFF!important;
+}
+
+:root[data-theme="dark"] .previous-page-tab:hover,
+:root[data-theme="dark"] .previous-page-tab:focus-visible{
+  background:#3A292D!important;
+  color:#FFFFFF!important;
+  border-color:#FF6B75!important;
+}
+
+/* Global interactive controls */
+
+:root[data-theme="dark"] button{
+  background-color:#292B30;
+  color:#FFFFFF;
+  border-color:#D94A55;
+}
+
+:root[data-theme="dark"] button:hover{
+  background-color:#3A292D;
+  color:#FFFFFF;
+  border-color:#FF6B75;
+}
+
+:root[data-theme="dark"] button:focus-visible{
+  outline:2px solid #FF8991;
+  outline-offset:2px;
+}
+
+/* =====================================================
+   RESPONSIVE HEADER AND PAGE
+===================================================== */
+
+@media(max-width:760px){
+
+  .academy-global-header-inner{
+    min-height:68px;
+    padding:8px 10px;
   }
 
-  .main-heading-logo{
-    right:10px;
-    top:18px;
-    width:62px;
-    max-width:none;
+  .academy-global-brand h1{
+    font-size:18px;
   }
 
-  .main-heading-title{
-    font-size:clamp(1.25rem,6vw,1.8rem);
+  .academy-global-logo::before{
+    width:48px;
+    height:48px;
   }
 
-  .main-heading-subtitle{
-    font-size:.72rem;
+  .academy-global-subtitle{
+    font-size:11px;
   }
 
   .level1-layout{
@@ -402,14 +657,14 @@ img{
 
   .class-navigation{
     left:6px;
-    top:137px;
+    top:72px;
     bottom:8px;
     width:105px;
-    max-height:calc(100dvh - 155px);
+    max-height:calc(100dvh - 90px);
   }
 
   .nav-handle{
-    top:119px;
+    top:67px;
     width:30px;
     min-height:92px;
   }
@@ -460,22 +715,21 @@ img{
 
 <body>
 
-<header class="site-header">
-  <div class="main-heading-strip">
+<header class="academy-global-header">
+  <div class="academy-global-header-inner">
 
-    <div class="main-heading-title">
-      Imperial Academy of Education
+    <div class="academy-global-brand">
+      <h1>Imperial Academy of Education</h1>
+      <div class="academy-global-subtitle">
+        علم، فہم، کردار اور مستقبل
+      </div>
     </div>
 
-    <img
-      class="main-heading-logo"
-      src="https://raw.githubusercontent.com/nooribabajan/imperial-academy/6d105e3eafa314c47af7bf0655fb7a4cd0fe44a7/IAE-logo-final.png"
-      alt="Imperial Academy of Education"
-    >
-
-    <div class="main-heading-subtitle">
-      علم، فہم، کردار اور مستقبل
-    </div>
+    <div
+      class="academy-global-logo"
+      role="img"
+      aria-label="Imperial Academy logo"
+    ></div>
 
   </div>
 </header>
@@ -636,7 +890,7 @@ img{
   const content = document.getElementById('level1-main-page');
   const layout = document.querySelector('.level1-layout');
   const handle = document.getElementById('navHandle');
-  const header = document.querySelector('.site-header');
+  const header = document.querySelector('.academy-global-header');
   const pageContainer = document.getElementById('pageContainer');
   const previousButton = document.getElementById('previousPageButton');
   const classTabs = document.getElementById('classTabs');
@@ -1046,4 +1300,4 @@ img{
 <div class="screen-frame" aria-hidden="true"></div>
 
 </body>
-  </html>
+</html>
