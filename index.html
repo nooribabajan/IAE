@@ -1,123 +1,1361 @@
-
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="ur" dir="rtl" data-page="iae-home">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#173e34">
 <title>Imperial Academy of Education</title>
+
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;width:100%;height:100%;}body{margin:0;width:100%;height:100%;overflow:hidden;background:#f3f0e8;color:#24332f;font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;line-height:2.15;overflow-wrap:anywhere;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
-.site-header{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(135deg,#123c34,#285c4d);color:#fff;padding:0;border-bottom:5px solid #c79d32;overflow-wrap:anywhere;}
-.main-heading-strip{position:relative;min-height:145px;padding:28px 150px 29px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center}.main-heading-title{color:#f4d77b;font-family:Arial,sans-serif;font-weight:700;font-size:clamp(1.65rem,4.8vw,3rem);line-height:1.3;text-align:center;direction:ltr}.main-heading-subtitle{margin-top:8px;font-size:clamp(.9rem,2vw,1.15rem);text-align:center}.main-heading-logo{position:absolute;right:25px;top:20px;width:105px;max-width:18%;height:auto}.main-academy-id{position:absolute;left:10px;bottom:5px;color:#f4d77b;font:700 .68rem/1 Arial,sans-serif;direction:ltr;text-align:left;letter-spacing:.2px}.iae-logo{display:block;width:105px;max-width:40%;height:auto}
-.page-container{position:fixed;top:145px;left:3px;right:3px;bottom:3px;overflow:hidden;min-width:0;box-sizing:border-box;border-radius:0 0 10px 10px;}
-.level1-layout{position:absolute;inset:0;width:100%;max-width:100%;height:100%;margin:0;padding:20px 0 0 250px;display:block;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;direction:ltr;box-sizing:border-box;transition:padding-left .22s ease;scrollbar-gutter:stable;min-width:0;}
-.level1-layout.nav-expanded{padding-left:0}
-.reading-container{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;direction:rtl;padding:0;margin:0;}
-.level1-content{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;direction:rtl;background:#fffdf8;border-radius:22px;padding:40px;border:1px solid rgba(199,157,50,.35);box-shadow:0 8px 25px rgba(0,0,0,.08);overflow-wrap:anywhere;word-break:normal;hyphens:auto;container-type:inline-size;}
-.hero{text-align:center;padding-bottom:28px;border-bottom:1px solid #e3d9bf}.hero-icon{font-size:3rem}.hero h2{margin:8px 0;color:#173f35;font-family:Arial,sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.4}.vision-label{margin-top:15px;color:#9a7624;font-family:Arial,sans-serif;font-weight:bold;direction:ltr}.vision-text{color:#173f35;font-size:clamp(1.4rem,3vw,2rem);font-weight:bold;margin-top:8px;overflow-wrap:break-word}.gold-line{width:90px;height:4px;background:#c79d32;margin:18px auto;border-radius:10px}.introduction{width:100%;max-width:1000px;min-width:0;margin:30px auto}.introduction p{margin:0 0 22px;font-size:clamp(.96rem,1.6vw,1.1rem);overflow-wrap:break-word}.section-title{color:#173f35;margin:42px 0 15px;font-size:clamp(1.4rem,3vw,2rem);line-height:1.6}.vision-list{padding-right:30px;margin:15px 0 25px}.vision-list li{margin-bottom:7px}.highlight-box{background:#f7efd7;border-right:5px solid #c79d32;padding:20px;border-radius:12px;margin:25px 0;color:#173f35;overflow-wrap:break-word}.center{text-align:center}.final-vision{text-align:center;margin:45px -40px 0;padding:30px 40px 0;border-top:1px solid #e3d9bf;max-width:none;width:calc(100% + 80px);box-sizing:border-box}
-.class-navigation{position:fixed;left:20px;top:175px;bottom:12px;max-height:calc(100dvh - 190px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;width:230px;z-index:900;direction:rtl;transition:transform .22s ease,opacity .22s ease;will-change:transform,opacity}.class-navigation.nav-hidden{transform:translateX(calc(-100% - 24px));opacity:0;pointer-events:none}.nav-handle{position:fixed;left:0;top:205px;width:34px;min-height:108px;z-index:960;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:linear-gradient(135deg,#123c34,#285c4d);color:#f4d77b;border:1px solid #c79d32;border-left:0;border-radius:0 12px 12px 0;box-shadow:0 5px 16px rgba(0,0,0,.18);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .22s ease}.nav-handle.visible{opacity:1;pointer-events:auto}.nav-handle span{font:700 .62rem/1 Arial,sans-serif;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.4px}.nav-reveal-zone{display:none}.class-heading{background:linear-gradient(135deg,#123c34,#285c4d);color:#f4d77b;text-align:center;padding:12px 8px;border-radius:12px;font-family:Arial,sans-serif;font-weight:bold;margin-bottom:10px}.class-tabs{display:flex;flex-direction:column;gap:0}.class-tab{display:flex;width:100%;height:42px;min-height:42px;flex:0 0 42px;align-items:center;justify-content:center;text-decoration:none;text-align:center;background:#fff;color:#173f35;padding:4px 6px;margin:0;border-radius:0;border:0;border-right:3px solid #c79d32;box-shadow:none;transition:background .18s,color .18s,border-color .18s;box-sizing:border-box}.class-tab:hover{background:#f5f0e4;box-shadow:none;transform:none}.class-tab.active{background:#23834a;border-right-color:#14552f;color:#fff;box-shadow:inset 0 0 0 1px rgba(20,85,47,.18)}.class-name{display:block;font-family:Arial,sans-serif;font-weight:bold;font-size:1rem;line-height:1.25}.class-status{display:block;color:#9a7624;font-size:.7rem;margin-top:3px}.class-tab.active .class-name{color:#f4d77b}.class-tab.active .class-status{color:#fff}
-.iae-introduction-section{display:block;scroll-margin-top:20px}.iae-introduction{max-width:1000px;margin:30px auto}.intro-brand{background:linear-gradient(135deg,#123c34,#285c4d);color:#fff;text-align:center;padding:18px 15px 8px;border-radius:14px;border-bottom:4px solid #c79d32}.intro-brand h2{margin:0;color:#f4d77b;font-family:Arial,sans-serif;line-height:1.4}.intro-brand .iae-logo{margin:0 auto 10px}.intro-id{direction:ltr;text-align:left;margin-left:10px;margin-bottom:-5px;color:#f4d77b;font:.62rem/1 Arial,sans-serif}.iae-main-pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.iae-pillar{background:#fffaf0;border-right:5px solid #c79d32;padding:18px 20px;border-radius:12px;margin:18px 0;min-width:0;overflow-wrap:anywhere}.iae-pillar h3{margin:0 0 8px;color:#173f35}.level2-reserved{display:none}
-@media(max-width:700px){.iae-main-pillars{grid-template-columns:1fr}.level1-layout{padding:12px 6px 0}.class-navigation{left:6px;top:137px;bottom:8px;width:105px;max-height:calc(100dvh - 155px);overflow-y:auto;overscroll-behavior:contain}.nav-handle{top:160px;width:30px;min-height:92px}.main-heading-strip{min-height:120px;padding:22px 82px 27px 12px}.main-heading-logo{right:10px;top:18px;width:62px;max-width:none}.main-heading-title{font-size:clamp(1.25rem,6vw,1.8rem)}.main-heading-subtitle{font-size:.72rem}.main-academy-id{left:10px;bottom:5px;font-size:.58rem}.level1-content{padding:20px 13px;border-radius:15px}.introduction p{font-size:clamp(.86rem,3.7vw,1rem)}.section-title{font-size:1.35rem}.class-heading{font-size:.65rem;padding:7px 3px}.class-tab{height:42px;min-height:42px;flex-basis:42px;padding:4px 3px;border-radius:0;border-right-width:3px}.class-name{font-size:.62rem;line-height:1.4}.class-status{font-size:.48rem}.hero h2{font-size:1.45rem}.vision-text{font-size:1.25rem}.site-header .iae-logo,.intro-brand .iae-logo{width:80px}.final-vision{margin-left:-13px;margin-right:-13px;padding-left:13px;padding-right:13px;width:calc(100% + 26px)}}
-.site-footer{position:relative;left:-250px;width:calc(100% + 265px);max-width:none;box-sizing:border-box;background:#123c34;color:#fff;text-align:center;padding:14px 15px;border-top:4px solid #c79d32}.site-footer strong{color:#f4d77b}.level1-layout.nav-expanded .site-footer{left:0;width:calc(100% + 15px)}.screen-frame{position:fixed;inset:0;z-index:2000;border:3px solid #c79d32;pointer-events:none;box-sizing:border-box;}
-.level1-content p,.level1-content li,.level1-content h1,.level1-content h2,.level1-content h3,.level1-content h4,.iae-pillar,.highlight-box,.section-title,.vision-text{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:normal;}
-.level1-content :is(p,li,h1,h2,h3,h4,blockquote,td,th,.vision-text,.highlight-box,.iae-pillar){box-sizing:border-box;}
-img{max-width:100%;height:auto;}
+:root{
+  --iae-logo-image:url("https://raw.githubusercontent.com/nooribabajan/imperial-academy/6d105e3eafa314c47af7bf0655fb7a4cd0fe44a7/IAE-logo-final.png");
+  --green:#173e34;
+  --green2:#285b4b;
+  --cream:#f3f0e7;
+  --paper:#fffdf8;
+  --ink:#202522;
+  --muted:#64748b;
+  --line:#d7dedb;
+  --red:#b83b3b;
+  --gold:#c9a95b;
+  --theme-bg:#FAFAF5;
+  --theme-surface:#FFFFFF;
+  --theme-paper:#FAFAF5;
+  --theme-text:#252B27;
+  --theme-muted:#59645D;
+  --theme-border:#D7DED9;
+  --theme-accent:#245C3A;
+}
+
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  width:100%;
+  min-height:100%;
+  font-family:Inter,"Noto Naskh Arabic",Arial,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+}
+
+body{
+  overflow:hidden;
+  overscroll-behavior:none;
+}
+
+button,a{
+  font:inherit;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+.wrap{
+  width:100%;
+  height:100dvh;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+}
+
+/* APPROVED GLOBAL HEADER */
+
+.academy-global-header{
+  flex:0 0 auto;
+  background:var(--green);
+  color:#fff;
+  border-bottom:4px solid #c9a95b;
+  z-index:10;
+}
+
+.academy-global-header-inner{
+  min-height:76px;
+  max-width:1240px;
+  margin:auto;
+  padding:10px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  direction:ltr;
+}
+
+.academy-global-brand{
+  text-align:left;
+  order:1;
+}
+
+.academy-global-brand h1{
+  margin:0;
+  font-size:22px;
+  line-height:1.3;
+  font-weight:900;
+}
+
+.academy-global-subtitle{
+  font-size:12px;
+  opacity:.85;
+  margin-top:3px;
+}
+
+.academy-global-logo{
+  order:2;
+  flex:0 0 auto;
+}
+
+.academy-global-logo::before{
+  content:"";
+  display:block;
+  width:58px;
+  height:58px;
+  background-image:var(--iae-logo-image);
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+}
+
+/* MAIN PAGE FRAME */
+
+.page-container{
+  flex:1 1 auto;
+  min-height:0;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  position:relative;
+  padding:5px;
+}
+
+.level1-layout{
+  flex:1 1 auto;
+  min-height:0;
+  width:100%;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 245px;
+  gap:5px;
+  overflow:hidden;
+  direction:ltr;
+}
+
+.reading-container{
+  min-width:0;
+  min-height:0;
+  height:100%;
+  overflow:auto;
+  overscroll-behavior:contain;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:12px;
+  direction:rtl;
+  scrollbar-width:thin;
+}
+
+.level1-content{
+  min-height:100%;
+  padding:12px 14px 60px;
+}
+
+/* INTRODUCTION */
+
+.hero{
+  max-width:1100px;
+  margin:12px auto 18px;
+  padding:20px 18px;
+  text-align:center;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:linear-gradient(135deg,#fffdf8,#eef5f0);
+}
+
+.hero h2{
+  color:var(--green);
+  font-size:clamp(23px,4vw,34px);
+  line-height:1.5;
+  margin:0 0 8px;
+  font-weight:900;
+}
+
+.hero .hero-subtitle{
+  color:var(--green2);
+  font-size:clamp(15px,2.5vw,19px);
+  font-weight:800;
+  margin:0;
+}
+
+.vision-label{
+  display:inline-block;
+  margin:0 auto 10px;
+  padding:5px 14px;
+  border:1px solid #d8c58f;
+  border-radius:30px;
+  color:var(--green);
+  background:#fbf7eb;
+  font-size:13px;
+  font-weight:900;
+}
+
+.vision-text{
+  max-width:900px;
+  margin:12px auto 0;
+  color:#33423a;
+  font-size:16px;
+  line-height:2.05;
+  text-align:justify;
+}
+
+.gold-line{
+  width:100px;
+  height:3px;
+  margin:20px auto;
+  border-radius:10px;
+  background:var(--gold);
+}
+
+.introduction{
+  max-width:1050px;
+  margin:18px auto;
+  padding:15px 17px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#fff;
+  line-height:2;
+}
+
+.section-title{
+  margin:0 0 10px;
+  padding:8px 12px;
+  border-right:4px solid var(--gold);
+  border-bottom:1px solid var(--line);
+  color:var(--green);
+  font-size:19px;
+  font-weight:900;
+}
+
+.introduction p{
+  margin:7px 0;
+  line-height:2;
+  text-align:justify;
+}
+
+.vision-list{
+  margin:8px 0;
+  padding-right:22px;
+  line-height:2;
+}
+
+.vision-list li{
+  margin:5px 0;
+}
+
+.highlight-box{
+  margin:15px auto;
+  padding:13px 15px;
+  border:1px solid #d9c99c;
+  border-radius:12px;
+  background:#fbf7eb;
+  color:#34483b;
+  line-height:2;
+  text-align:center;
+  font-weight:700;
+}
+
+.final-vision{
+  margin:22px auto 10px;
+  padding:18px 12px;
+  text-align:center;
+  color:var(--green);
+  font-size:clamp(19px,3vw,25px);
+  font-weight:900;
+}
+
+/* EDUCATION LEVELS */
+
+.education-levels{
+  max-width:1100px;
+  margin:24px auto;
+}
+
+.education-level-heading{
+  margin:0 0 13px;
+  padding:10px 12px;
+  border-right:4px solid var(--gold);
+  border-bottom:1px solid var(--line);
+  color:var(--green);
+  font-size:21px;
+  font-weight:900;
+  text-align:right;
+}
+
+.education-level-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+}
+
+.education-level-card{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:15px 13px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#fff;
+  box-shadow:0 2px 8px rgba(15,23,42,.05);
+  transition:transform .15s,box-shadow .15s;
+}
+
+.education-level-card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 5px 14px rgba(15,23,42,.09);
+}
+
+.education-level-card h3{
+  margin:0 0 6px;
+  color:var(--green);
+  font-size:18px;
+  font-weight:900;
+}
+
+.education-level-card .class-range{
+  color:var(--red);
+  font-size:14px;
+  font-weight:900;
+  margin-bottom:8px;
+}
+
+.education-level-card p{
+  margin:0 0 13px;
+  color:#46534b;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.level-open-link{
+  display:block;
+  width:100%;
+  padding:9px 10px;
+  border:1px solid var(--green);
+  border-radius:9px;
+  background:var(--green);
+  color:#fff;
+  text-align:center;
+  font-weight:900;
+}
+
+.level-open-link:hover{
+  background:var(--green2);
+}
+
+/* CLASS NAVIGATION */
+
+.class-navigation{
+  width:245px;
+  min-width:0;
+  height:100%;
+  overflow:auto;
+  padding:8px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--paper);
+  direction:rtl;
+  scrollbar-width:thin;
+  transition:transform .2s ease,opacity .2s ease;
+}
+
+.class-navigation-title{
+  margin:2px 0 10px;
+  padding:9px 7px;
+  border-bottom:2px solid var(--gold);
+  color:var(--green);
+  font-size:17px;
+  font-weight:900;
+  text-align:center;
+}
+
+.class-tabs{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.class-tab{
+  min-height:43px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:7px;
+  padding:8px 10px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#fff;
+  color:var(--green);
+  transition:background .15s,border-color .15s;
+}
+
+.class-tab:hover{
+  border-color:var(--green2);
+  background:#eef5f0;
+}
+
+.class-tab.active{
+  border-color:var(--green);
+  background:var(--green);
+  color:#fff;
+  font-weight:900;
+}
+
+.class-name{
+  font-size:14px;
+  font-weight:800;
+}
+
+.class-status{
+  color:var(--muted);
+  font-size:10px;
+  white-space:nowrap;
+}
+
+.class-tab.active .class-status{
+  color:#fff;
+}
+
+/* NAVIGATION GROUPS */
+
+.nav-group-label{
+  margin:13px 3px 5px;
+  padding:6px 8px;
+  border-right:3px solid var(--gold);
+  color:var(--green);
+  background:#f3f0e7;
+  font-size:12px;
+  font-weight:900;
+}
+
+/* NAVIGATION HANDLE */
+
+.nav-handle{
+  position:fixed;
+  z-index:30;
+  top:50%;
+  right:0;
+  transform:translateY(-50%);
+  width:27px;
+  height:70px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--gold);
+  border-left:0;
+  border-radius:10px 0 0 10px;
+  background:var(--green);
+  color:#fff;
+  font-size:18px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 2px 8px rgba(0,0,0,.15);
+  touch-action:pan-y;
+}
+
+body.nav-hidden .class-navigation{
+  transform:translateX(110%);
+  opacity:0;
+  pointer-events:none;
+}
+
+body.nav-hidden .level1-layout{
+  grid-template-columns:minmax(0,1fr) 0;
+}
+
+body.nav-hidden .nav-handle{
+  right:0;
+}
+
+/* FOOTER */
+
+.site-footer{
+  flex:0 0 auto;
+  padding:8px 10px;
+  border-top:1px solid var(--line);
+  background:var(--green);
+  color:#fff;
+  text-align:center;
+  font-size:11px;
+  line-height:1.6;
+}
+
+.site-footer strong{
+  color:#e8d69d;
+}
+
+/* SCREEN FRAME */
+
+.screen-frame{
+  position:absolute;
+  inset:0;
+  z-index:50;
+  display:none;
+  pointer-events:none;
+  border:0 solid var(--gold);
+}
+
+.screen-frame.active{
+  display:block;
+  border-width:2px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:760px){
+
+  .academy-global-header-inner{
+    min-height:68px;
+    padding:8px 10px;
+  }
+
+  .academy-global-brand h1{
+    font-size:18px;
+  }
+
+  .academy-global-subtitle{
+    font-size:10px;
+  }
+
+  .academy-global-logo::before{
+    width:48px;
+    height:48px;
+  }
+
+  .page-container{
+    padding:3px;
+  }
+
+  .level1-layout{
+    grid-template-columns:minmax(0,1fr) 0;
+    gap:0;
+  }
+
+  .class-navigation{
+    position:fixed;
+    z-index:25;
+    top:72px;
+    right:0;
+    bottom:32px;
+    width:min(245px,78vw);
+    height:auto;
+    border-radius:12px 0 0 12px;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+  }
+
+  body:not(.nav-hidden) .class-navigation{
+    transform:translateX(0);
+    opacity:1;
+    pointer-events:auto;
+  }
+
+  body.nav-hidden .class-navigation{
+    transform:translateX(110%);
+  }
+
+  .reading-container{
+    width:100%;
+  }
+
+  .level1-content{
+    padding:7px 8px 55px;
+  }
+
+  .hero{
+    padding:15px 12px;
+    margin:7px auto 12px;
+  }
+
+  .vision-text{
+    font-size:14px;
+    line-height:1.95;
+  }
+
+  .introduction{
+    padding:12px;
+    margin:12px auto;
+  }
+
+  .section-title{
+    font-size:17px;
+  }
+
+  .education-level-grid{
+    grid-template-columns:1fr;
+    gap:8px;
+  }
+
+  .education-level-card{
+    padding:13px;
+  }
+
+  .education-level-card p{
+    margin-bottom:10px;
+  }
+
+  .nav-handle{
+    top:50%;
+    width:25px;
+    height:64px;
+  }
+
+  .site-footer{
+    font-size:10px;
+    padding:6px;
+  }
+}
+
+@media(min-width:761px) and (max-width:950px){
+  .level1-layout{
+    grid-template-columns:minmax(0,1fr) 205px;
+  }
+
+  .class-navigation{
+    width:205px;
+  }
+
+  .education-level-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+/* APPROVED CHAPTER 9 THEME SYSTEM */
+
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --cream:#111A15;
+  --paper:#293A2E;
+  --ink:#F0F6F1;
+  --muted:#CEDBD1;
+  --line:#536B59;
+  --green:#B6EFC0;
+  --green2:#91DFA5;
+  --theme-bg:#111A15;
+  --theme-surface:#293A2E;
+  --theme-paper:#293A2E;
+  --theme-text:#F0F6F1;
+  --theme-muted:#CEDBD1;
+  --theme-border:#536B59;
+  --theme-accent:#B6EFC0;
+}
+
+:root[data-theme="dark"] html,
+:root[data-theme="dark"] body{
+  background:var(--theme-bg)!important;
+  color:var(--theme-text)!important;
+}
+
+:root[data-theme="dark"] .page-container,
+:root[data-theme="dark"] .reading-container,
+:root[data-theme="dark"] .class-navigation{
+  background:var(--theme-bg)!important;
+  color:var(--theme-text)!important;
+  border-color:var(--theme-border)!important;
+}
+
+:root[data-theme="dark"] .hero,
+:root[data-theme="dark"] .introduction,
+:root[data-theme="dark"] .education-level-card,
+:root[data-theme="dark"] .class-tab{
+  background:var(--theme-surface)!important;
+  color:var(--theme-text)!important;
+  border-color:var(--theme-border)!important;
+}
+
+:root[data-theme="dark"] .hero h2,
+:root[data-theme="dark"] .section-title,
+:root[data-theme="dark"] .education-level-card h3,
+:root[data-theme="dark"] .class-navigation-title,
+:root[data-theme="dark"] .class-name,
+:root[data-theme="dark"] .education-level-heading{
+  color:var(--theme-accent)!important;
+}
+
+:root[data-theme="dark"] .vision-text,
+:root[data-theme="dark"] .introduction p,
+:root[data-theme="dark"] .education-level-card p{
+  color:var(--theme-text)!important;
+}
+
+:root[data-theme="dark"] .class-tab.active{
+  background:#1C3828!important;
+  border-color:#91DFA5!important;
+  color:#F0F6F1!important;
+}
+
+:root[data-theme="dark"] .nav-group-label{
+  background:#293A2E!important;
+  color:var(--theme-accent)!important;
+  border-color:#91DFA5!important;
+}
+
+:root[data-theme="dark"] .highlight-box{
+  background:#293A2E!important;
+  color:var(--theme-text)!important;
+  border-color:#718477!important;
+}
+
+:root[data-theme="dark"] .vision-label{
+  background:#293A2E!important;
+  color:var(--theme-accent)!important;
+  border-color:#536B59!important;
+}
+
+:root[data-theme="dark"] .class-status{
+  color:var(--theme-muted)!important;
+}
+
+:root[data-theme="dark"] .education-level-card .class-range{
+  color:#E8B5A9!important;
+}
+
+:root[data-theme="dark"] .level-open-link{
+  background:#1C3828!important;
+  color:#F0F6F1!important;
+  border-color:#91DFA5!important;
+}
+
+:root[data-theme="dark"] .site-footer{
+  background:#1C3828!important;
+  border-color:#536B59!important;
+}
+
+:root[data-theme="dark"] .academy-global-header{
+  background:#1C3828!important;
+  border-bottom-color:#A5D17E!important;
+}
+
+:root[data-theme="dark"] .gold-line{
+  background:#A5D17E!important;
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+}
 </style>
-</head>
-<body>
-<header class="site-header"><div class="main-heading-strip"><div class="main-academy-id">IAE0000000000</div><div class="main-heading-title">Imperial Academy of Education</div><img class="main-heading-logo" src="https://raw.githubusercontent.com/nooribabajan/imperial-academy/6d105e3eafa314c47af7bf0655fb7a4cd0fe44a7/IAE-logo-final.png" alt="Imperial Academy of Education"><div class="main-heading-subtitle">علم، فہم، کردار اور مستقبل</div></div></header>
-<div class="page-container" id="pageContainer"><div class="level1-layout"><div class="reading-container"><main class="level1-content" id="level1-main-page">
-<section class="hero"><div class="vision-label">Our Vision</div><div class="vision-text">خواب تمہارے، تعبیر ہم دیں گے</div><div class="gold-line"></div></section>
-<section class="introduction">
-<p>علم ایک سفر ہے، اور ہر سفر ایک خواب سے شروع ہوتا ہے۔</p>
-<p>Imperial Academy of Education ایک ایسے تعلیمی سفر کا آغاز ہے جہاں ہر طالب علم کو اپنے اندر چھپی ہوئی صلاحیتوں کو پہچاننے، انہیں نکھارنے اور اپنے خوابوں کو ایک روشن مستقبل میں بدلنے کا موقع ملے۔</p>
-<p>ہم چاہتے ہیں کہ ہمارے طلبہ صرف کتابیں نہ پڑھیں، بلکہ علم کو سمجھیں، سوال کریں، غور کریں، دریافت کریں اور اسے زندگی سے جوڑیں۔</p>
-<p>ہم چاہتے ہیں کہ کلاس روم کی چار دیواری سے باہر بھی ان کے لیے علم کی ایک وسیع دنیا موجود ہو؛ ایسی دنیا جہاں سائنس، ادب، ٹیکنالوجی، تحقیق، تخلیق اور عملی زندگی ایک دوسرے سے جڑے ہوئے ہوں۔</p>
-<h3 class="section-title">🌱 ہماری منزل</h3><p>ایسے نوجوانوں کی تربیت جو:</p><ul class="vision-list"><li>علم رکھتے ہوں،</li><li>فہم رکھتے ہوں،</li><li>اعتماد رکھتے ہوں،</li><li>کردار رکھتے ہوں،</li><li>اور اپنے مستقبل کا واضح وژن رکھتے ہوں۔</li></ul>
-<p>ہم انہیں صرف یہ نہیں بتانا چاہتے کہ کیا بننا ہے؛ ہم چاہتے ہیں کہ وہ یہ بھی سمجھیں کہ کیوں بننا ہے، کیسے بننا ہے، اور بن کر معاشرے کے لیے کیا کرنا ہے۔</p>
-<h3 class="section-title">📚 علم سے آگے</h3><p>Imperial Academy میں تعلیم کو ایک زندہ تجربہ بنانے کا خواب ہے۔</p><p>سائنس ہو یا ادب، طب ہو یا انجینئرنگ، ٹیکنالوجی ہو یا انسانی علوم—ہر شعبے کو اس کے حقیقی مفہوم، اہمیت اور عملی دنیا سے تعلق کے ساتھ سمجھنے کی کوشش کی جائے گی۔</p><p>ہم چاہتے ہیں کہ طالب علم بڑے خواب دیکھے، بڑے سوال پوچھے اور بڑی دنیا کو سمجھنے کی ہمت پیدا کرے۔</p>
-<div class="highlight-box center">کیونکہ ایک اچھا تعلیمی ادارہ صرف امتحان کے لیے تیار نہیں کرتا؛<br><strong>وہ زندگی کے لیے تیار کرتا ہے۔</strong></div>
-<h3 class="section-title">🔬 ہمارا پہلا قدم</h3><p>Imperial Academy کے اس ابتدائی سفر کا آغاز First Year Science سے ہو رہا ہے۔</p><p>یہ صرف ایک کلاس نہیں، بلکہ ایک ایسے تعلیمی سفر کی پہلی منزل ہے جس میں طالب علم سائنس کو سمجھنے، اس کے اصولوں کو جاننے اور اس کے حیرت انگیز عملی استعمال سے واقف ہونے کی کوشش کرے گا۔</p><p>آگے چل کر یہ سفر مزید جماعتوں، مزید مضامین اور مزید علمی شعبوں تک پھیلے گا۔</p>
-<h3 class="section-title">🌍 ایک بڑا خواب</h3><p>آج یہ سفر ایک چھوٹے سے گوشے سے شروع ہو رہا ہے۔</p><p>کل یہی سفر ایک وسیع تعلیمی پلیٹ فارم کی صورت اختیار کرے گا۔</p><p>ہماری خواہش ہے کہ آنے والے وقت میں Imperial Academy ایک ایسا جدید تعلیمی ادارہ بنے جہاں علم، تحقیق، ٹیکنالوجی اور بہترین تدریسی روایت ایک ساتھ چلیں۔</p><p>لیکن اس بڑے خواب کے پیچھے صرف ایک ادارہ بنانے کا ارادہ نہیں؛ یہ ایک باپ کا وہ خواب بھی ہے جو وہ اپنی بیٹی کی کامیابی، اس کے روشن مستقبل اور اس کی صلاحیتوں کے عروج کے لیے دیکھتا ہے۔</p><p>اور شاید ہر بڑی تعلیمی کوشش کی سب سے خوبصورت ابتدا یہی ہوتی ہے—ایک خواب، جو اپنی اولاد کے بہتر مستقبل کے لیے دیکھا جائے، اور پھر اسے حقیقت بنانے کے لیے قدم اٹھایا جائے۔</p><p>لیکن ہر بڑی عمارت کی طرح یہ خواب بھی ایک مضبوط بنیاد سے شروع ہوگا۔</p><div class="highlight-box center"><strong>اور وہ بنیاد آج ہم رکھ رہے ہیں۔</strong></div>
-<div class="highlight-box center"><strong>آپ یہاں سیکھنے کے لیے آئے ہیں — اور آپ کا یہاں خیرمقدم ہے۔</strong></div>
-<section class="final-vision"><div class="vision-label">Our Vision</div><div class="vision-text">خواب تمہارے، تعبیر ہم دیں گے</div><div class="gold-line"></div><p><strong>Imperial Academy of Education</strong></p><p><strong>جہاں خواب راستہ پاتے ہیں۔</strong></p></section>
-</section></main></div>
-<aside class="class-navigation"><nav class="class-tabs">
-<a href="IAE%20Introduction/IAE-Introduction.html" class="class-tab"><span class="class-name">IAE Introduction</span></a>
-<a href="Class-1/" class="class-tab"><span class="class-name">Class 1</span></a>
-<a href="Class-2/" class="class-tab"><span class="class-name">Class 2</span></a>
-<a href="Class-3/" class="class-tab"><span class="class-name">Class 3</span></a>
-<a href="Class-4/" class="class-tab"><span class="class-name">Class 4</span></a>
-<a href="Class-5/" class="class-tab"><span class="class-name">Class 5</span></a>
-<a href="Class-6/" class="class-tab"><span class="class-name">Class 6</span></a>
-<a href="Class-7/" class="class-tab"><span class="class-name">Class 7</span></a>
-<a href="Class-8/" class="class-tab"><span class="class-name">Class 8</span></a>
-<a href="Class-9/" class="class-tab"><span class="class-name">Class 9</span></a>
-<a href="Class-10/" class="class-tab"><span class="class-name">Class 10</span></a>
-<a href="First-Year/" class="class-tab"><span class="class-name">Class 11</span></a>
-<a href="Second-Year/" class="class-tab"><span class="class-name">Class 12</span></a>
-<a href="Execu-32/" class="class-tab"><span class="class-name">Execu 32</span></a>
-</nav></aside><footer class="site-footer"><strong>Imperial Academy of Education</strong></footer></div></div>
-<section id="level2-class7" class="level2-reserved"></section><section id="level2-class8" class="level2-reserved"></section><section id="level2-class9" class="level2-reserved"></section><section id="level2-class10" class="level2-reserved"></section><section id="level2-first-year" class="level2-reserved"></section><section id="level2-second-year" class="level2-reserved"></section>
-<button class="nav-handle" type="button" aria-label="Show classes" aria-expanded="false"><span>CLASSES</span></button>
-<script>
+
+<script id="iae-theme-init">
 (function(){
-  'use strict';
-  const nav=document.querySelector('.class-navigation');
-  const content=document.querySelector('.level1-content');
-  const layout=document.querySelector('.level1-layout');
-  const handle=document.querySelector('.nav-handle');
-  document.querySelectorAll('.class-tab').forEach(function(tab){
-    if(tab.tagName==='A' && tab.href){
-      try{if(new URL(tab.href,location.href).pathname===location.pathname){tab.classList.add('active');}}catch(e){}
+  const key='iae-display-theme-v1';
+  let saved=null;
+
+  try{
+    saved=localStorage.getItem(key);
+  }catch(e){}
+
+  const valid=saved==='light'||saved==='dark';
+
+  const systemDark=()=>{
+    return !!(
+      window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches
+    );
+  };
+
+  const apply=(theme)=>{
+    document.documentElement.setAttribute('data-theme',theme);
+    document.documentElement.dataset.themeSource=valid?'user':'system';
+  };
+
+  apply(valid?saved:(systemDark()?'dark':'light'));
+
+  window.__IAE_THEME__={
+    key,
+    systemDark,
+    apply,
+    getSaved:()=>{
+      try{return localStorage.getItem(key)}catch(e){return null}
     }
-    tab.addEventListener('click',function(){
-      document.querySelectorAll('.class-tab').forEach(function(other){other.classList.remove('active');});
-      tab.classList.add('active');
-    });
-  });
-  const header=document.querySelector('.site-header');
-  const pageContainer=document.getElementById('pageContainer');
-  if(!nav||!content||!layout||!handle||!pageContainer)return;
-  function syncFixedShell(){
-    const h=header?header.getBoundingClientRect().height:0;
-    pageContainer.style.top=h+'px';
-    nav.style.top=h+'px';
-    nav.style.maxHeight='calc(100dvh - '+(h+24)+'px)';
-    handle.style.top=(h+1)+'px';
+  };
+
+  const media=window.matchMedia&&
+    window.matchMedia('(prefers-color-scheme: dark)');
+
+  if(media){
+    const onChange=()=>{
+      let current=null;
+      try{current=localStorage.getItem(key)}catch(e){}
+
+      if(current!=='light'&&current!=='dark'){
+        apply(media.matches?'dark':'light');
+      }
+    };
+
+    if(media.addEventListener){
+      media.addEventListener('change',onChange);
+    }else if(media.addListener){
+      media.addListener(onChange);
+    }
   }
-  syncFixedShell();
-  window.addEventListener('resize',syncFixedShell,{passive:true});
-  if(window.visualViewport)window.visualViewport.addEventListener('resize',syncFixedShell,{passive:true});
-  let interactionLock=false,lockTimer=null;
-  function lockNavigationForOneSecond(){
-    interactionLock=true;nav.style.pointerEvents='none';handle.style.pointerEvents='none';
-    if(lockTimer!==null)clearTimeout(lockTimer);
-    lockTimer=setTimeout(function(){interactionLock=false;nav.style.pointerEvents='';handle.style.pointerEvents='';lockTimer=null;},1000);
-  }
-  function hideNavigation(){if(interactionLock)return;nav.classList.add('nav-hidden');layout.classList.add('nav-expanded');handle.classList.add('visible');handle.setAttribute('aria-expanded','false');}
-  function showNavigation(){if(interactionLock)return;nav.classList.remove('nav-hidden');layout.classList.remove('nav-expanded');handle.classList.remove('visible');handle.setAttribute('aria-expanded','true');lockNavigationForOneSecond();}
-  content.addEventListener('click',hideNavigation);
-  layout.addEventListener('scroll',hideNavigation,{passive:true});
-  handle.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();showNavigation();});
-  document.addEventListener('touchstart',function(event){const t=event.touches&&event.touches[0];if(t&&handle.classList.contains('visible')&&t.clientX<=60)showNavigation();},{passive:true});
-  /* Pinch zoom scales text inside the independent reading container; fixed shell stays unchanged. */
-  const textSelector='h1,h2,h3,h4,p,li,blockquote,td,th,.vision-text,.vision-label,.highlight-box,.iae-pillar,.section-title';
-  let zoom=1,gesture=null;const minZoom=1,maxZoom=2.5;
-  function collectText(){content.querySelectorAll(textSelector).forEach(function(el){if(!el.dataset.reflowBaseSize){const base=parseFloat(getComputedStyle(el).fontSize);if(Number.isFinite(base)&&base>0)el.dataset.reflowBaseSize=String(base);}});}
-  function applyZoom(value){
-    zoom=Math.max(minZoom,Math.min(maxZoom,value));collectText();
-    content.querySelectorAll(textSelector).forEach(function(el){const base=parseFloat(el.dataset.reflowBaseSize||'');if(Number.isFinite(base)&&base>0)el.style.fontSize=(base*zoom)+'px';el.style.maxWidth='100%';el.style.minWidth='0';el.style.overflowWrap='anywhere';el.style.boxSizing='border-box';});
-  }
-  function touchDistance(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}
-  content.style.touchAction='pan-y';
-  content.addEventListener('touchstart',function(e){if(e.touches.length!==2){if(e.touches.length<2)gesture=null;return;}if(!e.target.closest(textSelector)){gesture=null;return;}gesture={distance:touchDistance(e.touches),zoom:zoom};},{passive:true});
-  content.addEventListener('touchmove',function(e){if(!gesture||e.touches.length!==2||!gesture.distance)return;if(e.cancelable)e.preventDefault();applyZoom(gesture.zoom*(touchDistance(e.touches)/gesture.distance));},{passive:false});
-  function endGesture(e){if(!e.touches||e.touches.length<2)gesture=null;}
-  content.addEventListener('touchend',endGesture,{passive:true});content.addEventListener('touchcancel',endGesture,{passive:true});
-  collectText();
 })();
 </script>
-<div class="screen-frame" aria-hidden="true"></div>
+</head>
+
+<body>
+<div class="wrap" id="iaeWrap">
+
+  <!-- APPROVED GLOBAL HEADER -->
+  <header class="academy-global-header">
+    <div class="academy-global-header-inner">
+      <div class="academy-global-brand">
+        <h1>Imperial Academy of Education</h1>
+        <div class="academy-global-subtitle">
+          Interactive Academy Learning System
+        </div>
+      </div>
+      <div class="academy-global-logo"
+           role="img"
+           aria-label="Imperial Academy logo"></div>
+    </div>
+  </header>
+
+  <main class="page-container" id="pageContainer">
+
+    <div class="level1-layout" id="level1Layout">
+
+      <!-- MAIN READING AREA -->
+      <section class="reading-container" id="readingContainer">
+
+        <div class="level1-content" id="level1Content">
+
+          <!-- ORIGINAL IAE INTRODUCTION -->
+          <section class="hero">
+
+            <div class="vision-label">
+              Imperial Academy of Education
+            </div>
+
+            <h2>خواب تمہارے، تعبیر ہم دیں گے</h2>
+
+            <p class="hero-subtitle">
+              علم، فہم، کردار اور مستقبل
+            </p>
+
+            <div class="gold-line"></div>
+
+            <div class="vision-text">
+              تعلیم صرف کتابوں کے صفحات پڑھنے یا امتحانات میں کامیابی
+              حاصل کرنے کا نام نہیں۔ تعلیم انسان کو سوچنے، سمجھنے،
+              سوال کرنے، تحقیق کرنے اور اپنے مستقبل کی تعمیر کرنے
+              کا شعور دیتی ہے۔
+            </div>
+
+          </section>
+
+          <section class="introduction">
+
+            <h2 class="section-title">ہماری منزل</h2>
+
+            <p>
+              Imperial Academy of Education کا مقصد ایسے تعلیمی
+              ماحول کی تشکیل ہے جہاں ہر بچے کو معیاری تعلیم،
+              علم تک رسائی اور اپنی صلاحیتوں کو نکھارنے کا موقع ملے۔
+              ہمارا خواب ہے کہ تعلیم کسی بچے کے لیے معاشی یا
+              جغرافیائی رکاوٹ نہ بنے۔
+            </p>
+
+            <p>
+              ہم چاہتے ہیں کہ بچے صرف معلومات یاد نہ کریں بلکہ
+              ان کے پیچھے موجود تصورات کو سمجھیں، اپنی زبان میں
+              اظہار کر سکیں اور علم کو عملی زندگی میں استعمال کرنا
+              سیکھیں۔
+            </p>
+
+          </section>
+
+          <section class="introduction">
+
+            <h2 class="section-title">علم سے آگے</h2>
+
+            <p>
+              ہمارا تعلیمی تصور سائنس، ادب، ٹیکنالوجی، تحقیق،
+              تخلیقی سوچ اور کردار سازی کو ایک مربوط سفر سمجھتا ہے۔
+              ہر مضمون اور ہر کلاس کا مقصد طالب علم کی فہم اور
+              خود اعتمادی میں اضافہ کرنا ہے۔
+            </p>
+
+            <ul class="vision-list">
+              <li>تصورات کو سمجھنا، صرف یاد کرنا نہیں۔</li>
+              <li>سوال کرنے اور دلیل کے ساتھ سوچنے کی صلاحیت پیدا کرنا۔</li>
+              <li>اردو، پشتو اور انگریزی میں سیکھنے کے مواقع بڑھانا۔</li>
+              <li>سائنس اور ٹیکنالوجی کو عملی زندگی سے جوڑنا۔</li>
+              <li>علم کو کردار، ذمہ داری اور خدمت کے ساتھ مربوط کرنا۔</li>
+            </ul>
+
+          </section>
+
+          <section class="introduction">
+
+            <h2 class="section-title">ہمارا پہلا قدم</h2>
+
+            <p>
+              ہمارا پہلا قدم بچوں کے لیے ایسا تعلیمی نظام مہیا کرنا
+              ہے جس تک رسائی آسان ہو اور جس میں سیکھنے کا عمل
+              مرحلہ وار، واضح اور بامقصد ہو۔
+            </p>
+
+            <p>
+              پرائمری سطح سے ہائر سیکنڈری تک ہر کلاس کے لیے
+              تعلیمی مواد کو منظم انداز میں پیش کرنا اس سفر کا
+              بنیادی حصہ ہے۔
+            </p>
+
+          </section>
+
+          <section class="introduction">
+
+            <h2 class="section-title">ایک بڑا خواب</h2>
+
+            <p>
+              یہ خواب ایک ایسے مستقبل کا ہے جہاں بچوں کی کامیابی
+              ان کے حالات، وسائل یا مقام کی محتاج نہ ہو۔ ہر بچے
+              کو اپنی صلاحیت دریافت کرنے اور اپنی منزل تک پہنچنے
+              کا موقع ملے۔
+            </p>
+
+            <p>
+              ایک باپ کا اپنی بیٹی کے روشن مستقبل کا خواب بھی
+              اسی بڑے خواب کا حصہ ہے؛ ایک ایسا خواب جو صرف
+              ایک خاندان تک محدود نہیں بلکہ ہر بچے کے لیے
+              امید اور تعلیم کا راستہ کھولنا چاہتا ہے۔
+            </p>
+
+            <div class="highlight-box">
+              تعلیم ایک حق ہے، موقع ہے، اور بہتر مستقبل کی بنیاد ہے۔
+            </div>
+
+          </section>
+
+          <!-- THREE EDUCATION LEVELS -->
+          <section class="education-levels">
+
+            <h2 class="education-level-heading">
+              تعلیمی شعبے
+            </h2>
+
+            <div class="education-level-grid">
+
+              <article class="education-level-card">
+                <div>
+                  <h3>Primary Education</h3>
+                  <div class="class-range">Classes 1–5</div>
+                  <p>
+                    بنیادی تعلیم، زبان، ریاضی، سائنس اور
+                    ابتدائی فہم و مہارتوں کی تعمیر۔
+                  </p>
+                </div>
+                <a class="level-open-link" href="Class-1/">
+                  کلاس 1 کھولیں
+                </a>
+              </article>
+
+              <article class="education-level-card">
+                <div>
+                  <h3>High School Education</h3>
+                  <div class="class-range">Classes 6–10</div>
+                  <p>
+                    ثانوی تعلیم، مضامین کی گہری سمجھ،
+                    سائنسی بنیاد اور امتحانی تیاری۔
+                  </p>
+                </div>
+                <a class="level-open-link" href="Class-6/">
+                  کلاس 6 کھولیں
+                </a>
+              </article>
+
+              <article class="education-level-card">
+                <div>
+                  <h3>Higher Secondary Education</h3>
+                  <div class="class-range">Classes 11–12</div>
+                  <p>
+                    اعلیٰ ثانوی تعلیم، تخصصی مضامین،
+                    تجزیاتی سوچ اور اعلیٰ تعلیم کی تیاری۔
+                  </p>
+                </div>
+                <a class="level-open-link" href="First-Year/">
+                  فرسٹ ایئر کھولیں
+                </a>
+              </article>
+
+            </div>
+          </section>
+
+          <div class="final-vision">
+            جہاں خواب راستہ پاتے ہیں۔
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CLASS NAVIGATION -->
+      <aside class="class-navigation" id="classNavigation">
+
+        <div class="class-navigation-title">
+          کلاسز
+        </div>
+
+        <nav class="class-tabs" id="classTabs">
+
+          <div class="nav-group-label">Primary Education</div>
+
+          <a class="class-tab" href="Class-1/" data-path="Class-1/">
+            <span class="class-name">کلاس 1</span>
+            <span class="class-status">Primary</span>
+          </a>
+
+          <a class="class-tab" href="Class-2/" data-path="Class-2/">
+            <span class="class-name">کلاس 2</span>
+            <span class="class-status">Primary</span>
+          </a>
+
+          <a class="class-tab" href="Class-3/" data-path="Class-3/">
+            <span class="class-name">کلاس 3</span>
+            <span class="class-status">Primary</span>
+          </a>
+
+          <a class="class-tab" href="Class-4/" data-path="Class-4/">
+            <span class="class-name">کلاس 4</span>
+            <span class="class-status">Primary</span>
+          </a>
+
+          <a class="class-tab" href="Class-5/" data-path="Class-5/">
+            <span class="class-name">کلاس 5</span>
+            <span class="class-status">Primary</span>
+          </a>
+
+          <div class="nav-group-label">High School Education</div>
+
+          <a class="class-tab" href="Class-6/" data-path="Class-6/">
+            <span class="class-name">کلاس 6</span>
+            <span class="class-status">High</span>
+          </a>
+
+          <a class="class-tab" href="Class-7/" data-path="Class-7/">
+            <span class="class-name">کلاس 7</span>
+            <span class="class-status">High</span>
+          </a>
+
+          <a class="class-tab" href="Class-8/" data-path="Class-8/">
+            <span class="class-name">کلاس 8</span>
+            <span class="class-status">High</span>
+          </a>
+
+          <a class="class-tab" href="Class-9/" data-path="Class-9/">
+            <span class="class-name">کلاس 9</span>
+            <span class="class-status">High</span>
+          </a>
+
+          <a class="class-tab" href="Class-10/" data-path="Class-10/">
+            <span class="class-name">کلاس 10</span>
+            <span class="class-status">High</span>
+          </a>
+
+          <div class="nav-group-label">Higher Secondary Education</div>
+
+          <a class="class-tab" href="First-Year/" data-path="First-Year/">
+            <span class="class-name">کلاس 11 — فرسٹ ایئر</span>
+            <span class="class-status">HSSC-I</span>
+          </a>
+
+          <a class="class-tab" href="Second-Year/" data-path="Second-Year/">
+            <span class="class-name">کلاس 12 — سیکنڈ ایئر</span>
+            <span class="class-status">HSSC-II</span>
+          </a>
+
+          <div class="nav-group-label">Academy</div>
+
+          <a class="class-tab" href="IAE%20Introduction/IAE-Introduction.html">
+            <span class="class-name">IAE Introduction</span>
+            <span class="class-status">About</span>
+          </a>
+
+          <a class="class-tab" href="Execu-32/">
+            <span class="class-name">Executive Section</span>
+            <span class="class-status">IAE</span>
+          </a>
+
+        </nav>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <strong>Imperial Academy of Education</strong>
+    <span> — علم، فہم، کردار اور مستقبل</span>
+  </footer>
+
+  <button class="nav-handle"
+          id="navHandle"
+          type="button"
+          aria-label="کلاس نیویگیشن کھولیں یا بند کریں"
+          aria-expanded="true">
+    ‹
+  </button>
+
+  <div class="screen-frame" id="screenFrame"></div>
+
+</div>
+
+<script>
+(function(){
+
+  "use strict";
+
+  const body=document.body;
+  const navigation=document.getElementById("classNavigation");
+  const navHandle=document.getElementById("navHandle");
+  const readingContainer=document.getElementById("readingContainer");
+  const pageContainer=document.getElementById("pageContainer");
+  const level1Layout=document.getElementById("level1Layout");
+  const classTabs=[...document.querySelectorAll(".class-tab")];
+
+  let navigationHidden=false;
+  let navigationLock=false;
+  let lockTimer=null;
+
+  /* CURRENT PAGE DETECTION */
+
+  function normalizePath(path){
+    return decodeURIComponent(path)
+      .replace(/\/+/g,"/")
+      .replace(/\/$/,"")
+      .toLowerCase();
+  }
+
+  function markActiveClass(){
+
+    const current=normalizePath(window.location.pathname);
+
+    classTabs.forEach(tab=>{
+      const href=tab.getAttribute("href");
+
+      if(!href || href.startsWith("#")) return;
+
+      const link=new URL(href,window.location.href);
+      const target=normalizePath(link.pathname);
+
+      const active=
+        current===target ||
+        (target!=="/" && current.startsWith(target+"/"));
+
+      tab.classList.toggle("active",active);
+    });
+  }
+
+  markActiveClass();
+
+  /* NAVIGATION HIDE / REVEAL */
+
+  function setNavigationHidden(hidden){
+
+    navigationHidden=!!hidden;
+
+    body.classList.toggle("nav-hidden",navigationHidden);
+
+    navHandle.setAttribute(
+      "aria-expanded",
+      String(!navigationHidden)
+    );
+
+    navHandle.innerHTML=navigationHidden?"›":"‹";
+
+    navHandle.setAttribute(
+      "aria-label",
+      navigationHidden
+        ?"کلاس نیویگیشن کھولیں"
+        :"کلاس نیویگیشن بند کریں"
+    );
+  }
+
+  function toggleNavigation(){
+
+    if(navigationLock) return;
+
+    setNavigationHidden(!navigationHidden);
+
+    navigationLock=true;
+
+    clearTimeout(lockTimer);
+
+    lockTimer=setTimeout(()=>{
+      navigationLock=false;
+    },1000);
+  }
+
+  navHandle.addEventListener("click",toggleNavigation);
+
+  /* TOUCH REVEAL */
+
+  let touchStartX=0;
+  let touchStartY=0;
+
+  document.addEventListener("touchstart",event=>{
+
+    if(!event.touches || event.touches.length!==1) return;
+
+    touchStartX=event.touches[0].clientX;
+    touchStartY=event.touches[0].clientY;
+
+  },{passive:true});
+
+  document.addEventListener("touchend",event=>{
+
+    if(!event.changedTouches || event.changedTouches.length!==1) return;
+
+    const endX=event.changedTouches[0].clientX;
+    const endY=event.changedTouches[0].clientY;
+
+    const dx=endX-touchStartX;
+    const dy=endY-touchStartY;
+
+    if(Math.abs(dx)<65 || Math.abs(dx)<Math.abs(dy)*1.3) return;
+
+    if(dx<0 && !navigationHidden){
+      setNavigationHidden(true);
+    }
+
+    if(dx>0 && navigationHidden){
+      setNavigationHidden(false);
+    }
+
+  },{passive:true});
+
+  /* CLOSE NAVIGATION AFTER CLASS SELECTION ON MOBILE */
+
+  classTabs.forEach(tab=>{
+    tab.addEventListener("click",()=>{
+      if(window.innerWidth<=760){
+        setNavigationHidden(true);
+      }
+    });
+  });
+
+  /* DYNAMIC PAGE HEIGHT */
+
+  function updatePageDimensions(){
+
+    const header=document.querySelector(".academy-global-header");
+    const footer=document.querySelector(".site-footer");
+
+    if(!header || !footer) return;
+
+    const headerHeight=header.getBoundingClientRect().height;
+    const footerHeight=footer.getBoundingClientRect().height;
+
+    pageContainer.style.height=
+      `calc(100dvh - ${headerHeight+footerHeight}px)`;
+
+    pageContainer.style.minHeight="0";
+    level1Layout.style.minHeight="0";
+  }
+
+  window.addEventListener("resize",updatePageDimensions);
+  window.addEventListener("orientationchange",updatePageDimensions);
+
+  if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded",updatePageDimensions,{once:true});
+  }else{
+    updatePageDimensions();
+  }
+
+  /* PINCH ZOOM */
+
+  let initialPinchDistance=0;
+  let currentZoom=1;
+  let pinchActive=false;
+
+  const minZoom=1;
+  const maxZoom=2.5;
+
+  function getPinchDistance(touches){
+
+    const dx=touches[0].clientX-touches[1].clientX;
+    const dy=touches[0].clientY-touches[1].clientY;
+
+    return Math.sqrt(dx*dx+dy*dy);
+  }
+
+  function applyZoom(){
+
+    const content=document.getElementById("level1Content");
+
+    if(!content) return;
+
+    content.style.zoom=String(currentZoom);
+  }
+
+  readingContainer.addEventListener("touchstart",event=>{
+
+    if(event.touches.length===2){
+
+      initialPinchDistance=getPinchDistance(event.touches);
+      pinchActive=true;
+    }
+
+  },{passive:true});
+
+  readingContainer.addEventListener("touchmove",event=>{
+
+    if(!pinchActive || event.touches.length!==2) return;
+
+    const newDistance=getPinchDistance(event.touches);
+
+    if(initialPinchDistance<=0) return;
+
+    const ratio=newDistance/initialPinchDistance;
+
+    currentZoom=Math.min(
+      maxZoom,
+      Math.max(minZoom,currentZoom*ratio)
+    );
+
+    initialPinchDistance=newDistance;
+
+    applyZoom();
+
+  },{passive:true});
+
+  function endGesture(event){
+
+    if(!event.touches || event.touches.length<2){
+      pinchActive=false;
+      initialPinchDistance=0;
+    }
+  }
+
+  readingContainer.addEventListener("touchend",endGesture,{passive:true});
+  readingContainer.addEventListener("touchcancel",endGesture,{passive:true});
+
+  /* KEYBOARD ACCESS */
+
+  navHandle.addEventListener("keydown",event=>{
+
+    if(event.key==="Enter" || event.key===" "){
+      event.preventDefault();
+      toggleNavigation();
+    }
+
+  });
+
+  /* KEEP THE READING AREA AT THE TOP WHEN HOMEPAGE OPENS */
+
+  readingContainer.scrollTop=0;
+
+})();
+</script>
+
 </body>
 </html>
